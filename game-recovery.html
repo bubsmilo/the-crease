@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="theme-color" content="#071727">
+<title>The Crease – Game Backup Recovery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px 16px 50px;background:#071727;color:#eaf5ff;font:16px/1.5 system-ui,-apple-system,sans-serif}main{max-width:620px;margin:auto}h1{font-size:1.85rem;line-height:1.2;margin:12px 0}h2{font-size:1.15rem;margin:0 0 8px}p{margin:8px 0 16px}.muted{color:#adc1d1}.notice,.game{padding:16px;border-radius:16px;background:#102b40;border:1px solid #365a76;margin:16px 0}.notice{border-color:#e7ba65;background:#2b281f}.notice strong{color:#ffdb8a}.good{color:#a2e9c0}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}.metric{padding:10px;background:#091c2d;border-radius:10px}.metric b{font-size:1.4rem;display:block}.metric span{font-size:.8rem;color:#adc1d1}button{font:inherit;font-weight:700;min-height:48px;color:#fff;border:1px solid #3885b8;border-radius:10px;background:#126bb2;padding:11px 14px;cursor:pointer;width:100%;margin:6px 0}button.secondary{background:#17364c}textarea{display:block;min-height:140px;width:100%;padding:10px;border:1px solid #365a76;border-radius:10px;background:#081824;color:#f5faff;font:13px/1.4 monospace}details{margin:12px 0}summary{cursor:pointer;color:#b9d9ef}small{overflow-wrap:anywhere}#result:empty{display:none}footer{font-size:.85rem;color:#adc1d1;margin-top:20px}.status{min-height:24px;margin:6px 0}
+</style>
+</head>
+<body><main>
+<h1>The Crease – Game Recovery</h1>
+<p class="muted">Export an unfinished game stored in this browser.</p>
+<div class="notice"><strong>Keep your original game tab open.</strong><br>This page only reads local game backups. It never signs in, syncs, saves to Firebase, or deletes anything.</div>
+<div id="result" role="status" aria-live="polite"></div>
+<div id="games"></div>
+<button type="button" class="secondary" id="scan">Check for local backups again</button>
+<footer>Only share the chosen game backup with the app owner to recover your game. It contains game details and internal account and team IDs, but this page does not read sign-in tokens.</footer>
+</main>
+<script>
+'use strict';
+const PREFIX='crease-live-v199:';
+const list=document.getElementById('games'),result=document.getElementById('result');
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n;}
+function readable(v,fallback='Unknown'){return typeof v==='string'&&v.trim()?v:fallback;}
+function number(v){return v===null||v===undefined||v===''?'—':Number.isFinite(Number(v))?String(Number(v)):'—';}
+function metric(label,value){const n=el('div',undefined,'metric');n.append(el('b',value),el('span',label));return n;}
+function download(text,name){
+ const blob=new Blob([text],{type:'application/json;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function render(entry,raw){
+ const p=entry.payload,card=el('article',undefined,'game');
+ card.append(el('h2',readable(p.goalieName,'Goalie')+' vs '+readable(p.opponent,'Opponent')));
+ card.append(el('p',[readable(p.gameDate,'Date unknown'),readable(p.gameType,'Game type unknown'),readable(p.arena,'Arena unknown')].join(' · '),'muted'));
+ const metrics=el('div',undefined,'metrics');
+ const s=Number(p.saves),g=Number(p.goals);
+ metrics.append(metric('Score',number(p.ourScore)+' – '+number(p.goals)),metric('Saves',number(p.saves)),metric('Shots against',Number.isFinite(s)&&Number.isFinite(g)?String(s+g):'—'),metric('Our shots',number(p.ourShots)));
+ card.append(metrics);
+ card.append(el('p','Recorded events: '+(Array.isArray(p.events)?p.events.length:'Unknown')+' · Status: '+readable(p.status,'Unknown')));
+ const status=el('p','', 'status good');status.setAttribute('role','status');
+ const data=el('details'),summary=el('summary','View backup text and diagnostic details');
+ const box=el('textarea');box.readOnly=true;box.value=raw;box.setAttribute('aria-label','Complete game recovery backup');
+ const select=el('button','Select all backup text','secondary');select.type='button';select.onclick=()=>{box.focus();box.select();box.setSelectionRange(0,box.value.length);};
+ data.append(summary,el('p','Game ID: '+entry.id+' · New local document: '+String(entry.fresh)+' · Base revision: '+String(entry.baseRevision??'none')+' · Base timestamp: '+String(entry.baseStamp??'none'),'muted'),box,select);
+ const dl=el('button','Download game backup');dl.type='button';dl.onclick=()=>{try{download(raw,'crease-game-'+entry.id.replace(/[^a-zA-Z0-9_-]/g,'_')+'.json');status.textContent='Download requested. Check your downloads or Files app.';}catch(e){data.open=true;status.textContent='Could not download. Copy or select the backup text instead.';}};
+ const copy=el('button','Copy complete game backup','secondary');copy.type='button';copy.onclick=async()=>{try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(raw);status.textContent='Backup copied. Paste it into a private message to the app owner.';}catch(e){data.open=true;box.focus();box.select();box.setSelectionRange(0,box.value.length);status.textContent='Select and copy the backup text manually.';}};
+ card.append(dl,copy,status,data);return card;
+}
+function scan(){
+ list.replaceChildren();let found=0,invalid=0;
+ try{
+ const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(PREFIX))keys.push(k);}
+ for(const key of keys){
+   const raw=localStorage.getItem(key);
+   if(!raw)continue;
+   try{
+    const e=JSON.parse(raw);
+    if(!e||typeof e.id!=='string'||!e.id||typeof e.uid!=='string'||typeof e.team!=='string'||key!==PREFIX+e.uid+':'+e.team||e.key!==key||!e.payload||typeof e.payload!=='object'||Array.isArray(e.payload))throw Error('Unrecognized backup');
+    list.append(render(e,raw));found++;
+   }catch(err){invalid++;}
+ }
+ result.textContent=found?found+' local game backup'+(found===1?' found.':'s found.')+(invalid?' '+invalid+' additional backup(s) could not be read.':''):invalid?'A local backup was found but could not be read. Keep the original game open.':'No pending game backup found in this browser. Do not close your original game. Check that you opened this page in the same browser and website as the original game.';
+ }catch(e){result.textContent='This browser did not allow access to local storage. Keep the original game open.';}
+}
+document.getElementById('scan').addEventListener('click',scan);scan();
+</script>
+</body>
+</html>
