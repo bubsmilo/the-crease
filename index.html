@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#031321"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest-v802.webmanifest?v=823"><link rel="icon" href="favicon-v802.png?v=823"><link rel="apple-touch-icon" href="icon-192-v802.png?v=825">
-<title>The Crease v8.6.200</title>
+<title>The Crease v8.6.201</title>
 <style>
 :root{--bg:#020b14;--panel:rgba(5,22,36,.88);--panel2:rgba(11,39,60,.78);--line:rgba(141,207,255,.16);--text:#f7fbff;--muted:#9fb2c2;--blue:#1597ff;--blue2:#50b9ff;--green:#42df8f;--red:#ff5865;--gold:#ffc94a;--shadow:0 18px 48px rgba(0,0,0,.36)}
 *{box-sizing:border-box}html{background:var(--bg)}body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#031321 url('rink-bg.svg') center/cover fixed;letter-spacing:.01em}body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,8,16,.25),rgba(0,8,16,.76));pointer-events:none}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.app{position:relative;max-width:760px;margin:auto;padding:20px 16px 104px}.glass{background:linear-gradient(145deg,rgba(8,29,47,.92),rgba(4,18,31,.87));border:1px solid var(--line);box-shadow:var(--shadow),inset 0 1px rgba(255,255,255,.03);backdrop-filter:blur(18px);border-radius:22px}.card{padding:17px;margin-bottom:14px}.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}.eyebrow{text-transform:uppercase;font-size:.68rem;font-weight:900;letter-spacing:.12em;color:#d5e5f0}.greeting h1{font-size:1.55rem;margin:2px 0}.greeting h1 span{color:var(--blue2)}.team-name{color:#d9e8f3;font-size:.88rem}.iconbtn,.btn{border:0;font-weight:850;border-radius:13px;padding:12px 15px}.iconbtn{width:44px;height:44px;padding:0;background:var(--panel2);color:white;border:1px solid var(--line)}.primary{background:linear-gradient(180deg,#219cff,#0875dc);color:#fff;box-shadow:0 8px 24px rgba(15,134,239,.25)}.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}.danger{background:linear-gradient(180deg,#ff6570,#d83a48);color:white}.full{width:100%}.section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.section-head h2{font-size:.76rem;text-transform:uppercase;letter-spacing:.09em;margin:0}.link{color:var(--blue2);font-size:.82rem}.overview{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metric{padding:14px;background:rgba(17,49,73,.65);border:1px solid var(--line);border-radius:15px;min-height:90px}.metric .label{font-size:.73rem;color:#d6e3ec}.metric strong{display:block;font-size:1.55rem;margin-top:10px}.metric small{color:var(--muted)}.game-row{display:grid;grid-template-columns:30px 1fr auto 18px;gap:9px;align-items:center;padding:11px 6px;border-bottom:1px solid rgba(255,255,255,.08)}.game-row:last-child{border-bottom:0}.result{font-weight:950}.win{color:var(--green)}.loss{color:var(--red)}.game-title{font-size:.84rem}.game-meta{font-size:.7rem;color:var(--muted)}.score{text-align:right;font-weight:900}.score span{display:block;color:var(--muted);font-size:.7rem}.hero-goalie{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:12px}.avatar{width:62px;height:62px;border-radius:50%;overflow:hidden;border:2px solid var(--blue);background:#051523}.avatar img{width:100%;height:100%;object-fit:cover}.badge{display:inline-flex;padding:4px 8px;border-radius:999px;background:rgba(21,151,255,.14);color:var(--blue2);font-size:.7rem;font-weight:850}.hero-goalie h2{margin:4px 0 2px}.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.mini{padding:11px;text-align:center;border-radius:13px;background:rgba(11,39,60,.7);border:1px solid var(--line)}.mini b{display:block;font-size:1.04rem}.mini span{font-size:.67rem;color:var(--muted)}.goalie-list .goalie{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center}.goalie+.goalie{margin-top:10px}.goalie .avatar{width:52px;height:52px}.tabs{display:flex;background:rgba(0,10,18,.48);padding:4px;border-radius:12px;margin-bottom:12px}.tabs button{flex:1;border:0;background:none;color:var(--muted);padding:9px 7px;font-size:.72rem;border-radius:9px}.tabs button.active{background:var(--blue);color:white}.chart{height:170px;display:flex;align-items:flex-end;gap:6px;padding:18px 8px 6px;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(21,151,255,.03),rgba(21,151,255,.12));border-radius:14px}.bar{flex:1;min-width:8px;background:linear-gradient(180deg,var(--blue2),#1479d7);border-radius:6px 6px 2px 2px;opacity:.9}.screen{display:none}.screen.active{display:block;animation:screenIn .28s ease both}@keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(1,12,21,.95);border-top:1px solid var(--line);backdrop-filter:blur(20px)}.navin{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 8px calc(7px + env(safe-area-inset-bottom))}.nav button{border:0;background:none;color:#879aaa;padding:6px 2px;font-size:1rem}.nav button span{display:block;font-size:.61rem;margin-top:2px}.nav button.active{color:var(--blue2)}.auth{position:relative;min-height:100vh;display:grid;place-items:center;padding:20px}.authbox{width:min(100%,430px);padding:25px}.authlogo{width:98px;height:98px;border-radius:25px;display:block;margin:0 auto 12px}.auth h1{text-align:center;margin:0}.auth p{text-align:center;color:var(--muted)}label{display:block;margin:12px 0 6px;font-size:.78rem;color:#c4d2dc}input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;color:white;background:rgba(0,10,18,.74)}textarea{min-height:88px}.auth-tabs{display:flex;gap:8px;margin:18px 0 4px}.auth-tabs>*{flex:1}.live-start-grid{display:grid;gap:14px}.live-start-card{width:100%;border:1px solid var(--line);border-radius:22px;padding:20px;text-align:left;color:white;background:linear-gradient(145deg,rgba(8,31,51,.97),rgba(3,16,28,.97));box-shadow:var(--shadow)}.live-start-card .start-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.55rem;background:rgba(21,151,255,.14);border:1px solid rgba(80,185,255,.22);margin-bottom:14px}.live-start-card h2{margin:0 0 6px;font-size:1.05rem}.live-start-card p{margin:0;color:var(--muted);font-size:.8rem;line-height:1.45}.live-start-card.primary-card{background:linear-gradient(145deg,rgba(13,91,151,.96),rgba(4,31,53,.98));border-color:rgba(80,185,255,.38)}.live-start-card.resume-card{display:none}.live-start-card.resume-card.show{display:block}.live-start-arrow{float:right;color:var(--blue2);font-size:1.2rem}.live-start-head{margin-bottom:18px}.live-start-head h1{margin:4px 0 5px}.live-start-head p{margin:0;color:var(--muted);font-size:.85rem}.live-top{text-align:center;padding:12px 0}.matchup{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:15px;margin-bottom:12px}.team-mark{font-size:2rem}.emoji-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px}.emoji-choice{border:1px solid var(--line);border-radius:12px;background:rgba(0,10,18,.6);font-size:1.55rem;padding:9px 4px;color:white}.emoji-choice.selected{background:rgba(21,151,255,.24);border-color:var(--blue2);box-shadow:0 0 0 2px rgba(21,151,255,.12)}.period-picker{display:flex;gap:6px;justify-content:center;margin-top:8px}.period-btn{min-width:43px;border:1px solid var(--line);border-radius:999px;padding:7px 10px;background:rgba(0,10,18,.62);color:var(--muted);font-weight:900}.period-btn.active{background:var(--blue);color:white;border-color:var(--blue2)}.matchup b{display:block;font-size:1.65rem}.matchup .vs{font-size:.78rem;color:var(--muted);text-align:center}.live-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.track{min-height:126px;transition:transform .12s ease,filter .12s ease;border:1px solid var(--line);border-radius:18px;color:white;background:linear-gradient(145deg,rgba(8,31,51,.98),rgba(3,16,28,.98));font-weight:900}.track:active{transform:scale(.975);filter:brightness(1.16)}.track .ico{display:block;font-size:1.9rem;margin-bottom:6px}.track strong{display:block;font-size:1.9rem;color:var(--blue2)}.undo strong{font-size:2.1rem}.last-event{margin-top:12px;padding:14px}.last-event b{color:var(--blue2)}.modal{position:fixed;inset:0;z-index:50;background:rgba(0,4,9,.8);display:none;align-items:flex-end;justify-content:center;padding:14px}.modal.open{display:flex}.sheet{width:min(100%,720px);padding:20px;border-radius:24px 24px 18px 18px}.actions{display:flex;gap:9px;margin-top:15px}.actions>*{flex:1}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08)}.row:last-child{border-bottom:0}.member{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center}.initial{width:36px;height:36px;border-radius:50%;background:#d6e0e8;color:#173047;display:grid;place-items:center;font-weight:900}.role{color:var(--gold);font-size:.72rem}.toast{position:fixed;z-index:80;left:50%;bottom:90px;transform:translateX(-50%) translateY(10px);background:white;color:#06111c;padding:10px 16px;border-radius:999px;font-weight:900;opacity:0;transition:.2s}.toast.show{opacity:1;transform:translateX(-50%)}.empty{text-align:center;color:var(--muted);padding:25px}.syncdot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;margin-right:6px}.season-game-card{position:relative;overflow:hidden;border-left:7px solid var(--green);padding:17px 17px 16px;background:linear-gradient(145deg,rgba(20,70,52,.88),rgba(4,18,31,.94))}.season-game-card.moderate{border-left-color:var(--gold);background:linear-gradient(145deg,rgba(76,61,15,.88),rgba(4,18,31,.94))}.season-game-card.busy{border-left-color:#ff922b;background:linear-gradient(145deg,rgba(83,43,12,.9),rgba(4,18,31,.94))}.season-game-card.siege{border-left-color:var(--red);background:linear-gradient(145deg,rgba(82,24,32,.9),rgba(4,18,31,.94))}.season-game-card.skater{border-left-color:var(--blue);background:linear-gradient(145deg,rgba(10,53,86,.88),rgba(4,18,31,.94))}.season-game-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.season-game-title{font-size:1rem;font-weight:900;margin-top:8px}.season-game-date{font-size:.72rem;color:var(--muted);margin-top:3px}.intensity-pill{display:inline-flex;padding:5px 9px;border-radius:999px;font-size:.69rem;font-weight:900;background:rgba(66,223,143,.13);color:#8ff0bc;border:1px solid rgba(66,223,143,.2)}.moderate .intensity-pill{background:rgba(255,201,74,.13);color:#ffe08a;border-color:rgba(255,201,74,.22)}.busy .intensity-pill{background:rgba(255,146,43,.14);color:#ffbf7b;border-color:rgba(255,146,43,.24)}.siege .intensity-pill{background:rgba(255,88,101,.14);color:#ff9ca5;border-color:rgba(255,88,101,.24)}.skater .intensity-pill{background:rgba(21,151,255,.14);color:var(--blue2);border-color:rgba(80,185,255,.24)}.result-badge{min-width:54px;height:40px;padding:0 10px;border-radius:12px;display:grid;place-items:center;font-size:.88rem;font-weight:950;letter-spacing:.04em;color:#eaf7ff;background:linear-gradient(145deg,rgba(10,35,55,.96),rgba(5,20,34,.98));border:1px solid rgba(56,173,243,.78);box-shadow:0 0 6px rgba(56,173,243,.38),inset 0 0 8px rgba(56,173,243,.08)}.result-badge.win,.result-badge.loss,.result-badge.tie{color:#eaf7ff;background:linear-gradient(145deg,rgba(10,35,55,.96),rgba(5,20,34,.98));border-color:rgba(56,173,243,.78)}.season-game-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.season-game-stat{padding:11px 8px;text-align:center;border-radius:13px;background:rgba(11,39,60,.7);border:1px solid var(--line)}.season-game-stat b{display:block;font-size:1.05rem}.season-game-stat span{font-size:.66rem;color:var(--muted)}.season-game-notes{margin:12px 1px 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);font-size:.72rem;color:var(--muted)}.breakaway-summary{margin-top:10px;padding:12px 13px;border-radius:14px;background:rgba(21,151,255,.08);border:1px solid rgba(80,185,255,.18)}.breakaway-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.breakaway-head span{font-size:.72rem;color:#c7d9e6;font-weight:850}.breakaway-head b{font-size:.88rem;color:var(--blue2);text-align:right}.breakaway-bar{height:6px;margin-top:9px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden}.breakaway-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--blue),var(--green))}.breakaway-extra{font-size:.67rem;color:var(--muted);margin-top:7px}.smart-field{position:relative}.smart-field input{padding-right:42px}.smart-field:after{content:"⌄";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--blue2);font-size:1.15rem;pointer-events:none}.suggestions{display:none;margin-top:6px;padding:6px;background:rgba(2,13,23,.98);border:1px solid rgba(80,185,255,.28);border-radius:13px;box-shadow:0 14px 34px rgba(0,0,0,.38);max-height:190px;overflow:auto}.suggestions.open{display:block}.suggestion{width:100%;display:flex;align-items:center;gap:9px;border:0;border-bottom:1px solid rgba(255,255,255,.07);background:transparent;color:white;text-align:left;padding:11px 10px;border-radius:9px}.suggestion:last-child{border-bottom:0}.suggestion:active,.suggestion:hover{background:rgba(21,151,255,.16)}.suggestion-icon{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:rgba(21,151,255,.12);font-size:.85rem}.suggestion-empty{padding:11px 10px;color:var(--muted);font-size:.78rem}.summary-team-emoji{display:block;font-size:2rem;line-height:1;margin-bottom:6px}.season-game-matchup{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:.78rem;color:#dbe9f3}.season-game-matchup .team-emoji{font-size:1.15rem}.season-game-matchup .versus{color:var(--muted);font-size:.68rem;font-weight:900;text-transform:uppercase}.recent-matchup{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.recent-matchup .team-emoji{font-size:1rem}@media(max-width:520px){.season-game-grid{grid-template-columns:repeat(2,1fr)}.app{padding-left:13px;padding-right:13px}.metric strong{font-size:1.35rem}.hero-goalie{grid-template-columns:54px 1fr}.hero-goalie>.btn{grid-column:1/-1}.avatar{width:54px;height:54px}.matchup{gap:7px}.track{min-height:116px}}
@@ -2982,6 +2982,8 @@
 .summary-goal-row.editable .summary-goal-edit-hint{display:block}
 
 #finishModal{z-index:1200}
+#toast{z-index:3000;pointer-events:none}
+.sync-recovery-controls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.sync-recovery-controls button{flex:1;min-width:110px;min-height:42px;font-size:.78rem}.summary-sync-box{grid-column:1/-1;width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0b2335;text-align:left;margin:8px 0}.summary-sync-box p{margin:5px 0;overflow-wrap:anywhere;font-size:.84rem}.sync-error-text{color:#ffb0af}.sync-copy-text{width:100%;min-height:95px;overflow-wrap:anywhere;font-family:monospace;font-size:11px}
 #goalDetailModal{z-index:1400!important}
 
 .summary-inline-edit{display:none;align-items:center;justify-content:center;gap:5px;margin-top:6px}
@@ -4275,7 +4277,7 @@
 </div></section>
 <section id="team" class="screen"><div class="topbar"><button class="iconbtn" data-screen-jump="more">←</button><div><div class="eyebrow">Your Team</div><h1 style="margin:3px 0">Team & Sharing</h1></div><span></span></div><div id="teamPanel"></div><div class="glass card" id="multiTeamPanel" style="margin-top:14px"></div></section>
 <section id="settings" class="screen"><div class="topbar"><button class="iconbtn" data-screen-jump="more">←</button><div><div class="eyebrow">Account</div><h1 style="margin:3px 0">Settings</h1></div><span></span></div><div class="glass card"><div class="row"><span>Signed in</span><b id="accountEmail"></b></div><div class="row"><span>Cloud sync</span><b><i class="syncdot"></i>Live</b></div><div class="row"><span>Version</span><b>8.6.189</b></div></div><div class="glass card"><h2>Your Account</h2><label>Name shown in greeting</label><input id="profileName" placeholder="e.g. Joanne"><button id="saveProfile" class="btn primary full" style="margin-top:12px">Save Name</button><p class="game-meta">This name belongs only to your login, so you can tell whose account is open.</p></div><div class="glass card"><h2>Data Management</h2><p class="game-meta">Back up or reset information safely. Team data is stored in Firebase and shared with everyone on the team.</p><button id="exportData" class="btn primary full">⬇ Export Team Backup</button><button id="resetDevice" class="btn secondary full" style="margin-top:9px">↻ Reset This Device</button><button id="openResetTeam" class="btn danger full" style="margin-top:9px">🗑 Reset Team Data</button><p class="game-meta">Reset Team Data removes players, games, statistics and unused invitations. It keeps the team and its members.</p></div><div class="glass card"><h2>Developer Tools</h2><p class="game-meta">Use these while testing. Sample entries are clearly marked and can be removed without affecting real data.</p><button id="createSample" class="btn secondary full">＋ Create Sample Data</button><button id="removeSample" class="btn secondary full" style="margin-top:9px">− Remove Sample Data</button><button id="reloadCloud" class="btn secondary full" style="margin-top:9px">☁ Reload Cloud Data</button></div><div class="glass card"><button id="shareApp" class="btn primary full" style="margin-top:14px">Share App</button><button id="signOut" class="btn secondary full" style="margin-top:9px">Sign Out</button></div></section>
-<section id="liveStart" class="screen"><div class="topbar"><div class="live-start-head"><div class="eyebrow">Game Tracking</div><h1><span>New</span><strong>Game</strong></h1><p>Start a new game, continue scoring, or review your games.</p></div><button class="iconbtn" data-screen-jump="settings">⚙</button></div><div class="live-start-grid"><button id="startNewGameCard" class="live-start-card primary-card"><span class="live-start-arrow">›</span><div class="start-icon">▶</div><div><h2>Start New Game</h2><p>Choose your goalie, opponent and arena, then begin tracking.</p></div></button><button id="resumeGameCard" class="live-start-card resume-card"><span class="live-start-arrow">›</span><div class="start-icon">↻</div><div><h2>Continue Game</h2><p id="resumeGameText">Resume your current game without losing any recorded events.</p></div></button><button id="lastSummaryCard" class="live-start-card summary-card"><span class="live-start-arrow">›</span><div class="start-icon">★</div><div><h2>View Last Game Summary</h2><p id="lastSummaryText">Reopen your most recent goalie performance.</p></div></button><button id="liveHistoryCard" class="live-start-card"><span class="live-start-arrow">›</span><div class="start-icon">▥</div><div><h2>Game History</h2><p>Review every completed game and reopen its full summary.</p></div></button><button id="addPastGameCard" class="live-start-card"><span class="live-start-arrow">›</span><div class="start-icon">＋</div><div><h2>Add Past Game</h2><p>Restore a completed game from known stats without inventing a live event history.</p></div></button></div></section><section id="live" class="screen"><div id="moneyDangerFloat" class="money-danger-float">🔥 HIGH-DANGER SAVE</div><div id="moneyCoinRain" class="money-coin-rain" aria-hidden="true"></div><div class="topbar"><button id="leaveLive" class="iconbtn">←</button><div style="text-align:center"><div class="eyebrow">Live Game</div><div class="live-team-context">TRACKING FOR <strong id="liveTrackingTeam">Current Team</strong></div><div id="liveViewBadge" class="live-view-badge">● LIVE • VIEW ONLY</div><b id="periodText">1st Period</b><div class="period-picker" aria-label="Choose period"><button class="period-btn active" data-period="1">1</button><button class="period-btn" data-period="2">2</button><button class="period-btn" data-period="3">3</button><button class="period-btn" data-period="OT">OT</button></div><div id="liveMeta" class="game-meta" style="margin-top:5px"></div><div id="localSyncStatus" role="status" style="font-size:12px;text-align:center;margin:5px 0;color:#ffc94a">Checking sync…</div></div><button id="finish" class="btn danger">Finish</button></div><div id="rotationLiveCard" class="rotation-live-card hidden">
+<section id="liveStart" class="screen"><div class="topbar"><div class="live-start-head"><div class="eyebrow">Game Tracking</div><h1><span>New</span><strong>Game</strong></h1><p>Start a new game, continue scoring, or review your games.</p></div><button class="iconbtn" data-screen-jump="settings">⚙</button></div><div class="live-start-grid"><button id="startNewGameCard" class="live-start-card primary-card"><span class="live-start-arrow">›</span><div class="start-icon">▶</div><div><h2>Start New Game</h2><p>Choose your goalie, opponent and arena, then begin tracking.</p></div></button><button id="resumeGameCard" class="live-start-card resume-card"><span class="live-start-arrow">›</span><div class="start-icon">↻</div><div><h2>Continue Game</h2><p id="resumeGameText">Resume your current game without losing any recorded events.</p></div></button><button id="lastSummaryCard" class="live-start-card summary-card"><span class="live-start-arrow">›</span><div class="start-icon">★</div><div><h2>View Last Game Summary</h2><p id="lastSummaryText">Reopen your most recent goalie performance.</p></div></button><button id="liveHistoryCard" class="live-start-card"><span class="live-start-arrow">›</span><div class="start-icon">▥</div><div><h2>Game History</h2><p>Review every completed game and reopen its full summary.</p></div></button><button id="addPastGameCard" class="live-start-card"><span class="live-start-arrow">›</span><div class="start-icon">＋</div><div><h2>Add Past Game</h2><p>Restore a completed game from known stats without inventing a live event history.</p></div></button></div></section><section id="live" class="screen"><div id="moneyDangerFloat" class="money-danger-float">🔥 HIGH-DANGER SAVE</div><div id="moneyCoinRain" class="money-coin-rain" aria-hidden="true"></div><div class="topbar"><button id="leaveLive" class="iconbtn">←</button><div style="text-align:center"><div class="eyebrow">Live Game</div><div class="live-team-context">TRACKING FOR <strong id="liveTrackingTeam">Current Team</strong></div><div id="liveViewBadge" class="live-view-badge">● LIVE • VIEW ONLY</div><b id="periodText">1st Period</b><div class="period-picker" aria-label="Choose period"><button class="period-btn active" data-period="1">1</button><button class="period-btn" data-period="2">2</button><button class="period-btn" data-period="3">3</button><button class="period-btn" data-period="OT">OT</button></div><div id="liveMeta" class="game-meta" style="margin-top:5px"></div><div id="localSyncStatus" role="status" style="font-size:12px;text-align:center;margin:5px 0;color:#ffc94a;overflow-wrap:anywhere">Checking sync…</div><div id="liveSyncActions" class="sync-recovery-controls hidden"><button type="button" id="retryLiveSync" class="btn secondary">Retry Sync</button><button type="button" id="copyLiveBackup" class="btn secondary">Copy Backup</button></div><textarea id="liveBackupText" readonly class="sync-copy-text hidden" aria-label="Game backup text"></textarea></div><button id="finish" class="btn danger">Finish</button></div><div id="rotationLiveCard" class="rotation-live-card hidden">
   <div class="rotation-live-info">
     <span class="rotation-live-label">🥅 IN NET</span>
     <strong id="rotationLiveGoalie">Goalie</strong>
@@ -4409,7 +4411,7 @@
 <button id="togglePlayerOfGame" type="button" class="summary-flag-btn pog">🏆 Player of the Game</button>
 </div>
 <label>Game notes</label><textarea id="notes" placeholder="What went well? What should be worked on?"></textarea>
-<div id="protectedDeleteNote" class="protected-delete-note hidden">⭐ Protected games cannot be deleted. Unprotect this game first.</div><div class="summary-actions"><div class="actions"><div id="savedGameTypeControl" class="hidden" style="width:100%;margin:10px 0;padding:10px;border-radius:10px;background:#08253c;border:1px solid #39759a"><label for="savedGameTypeSelect" style="display:block;margin-bottom:6px;color:#e9f5ff">Game Type</label><select id="savedGameTypeSelect" style="width:100%;background:#061a2a;color:#fff"><option value="regular">Regular Season</option><option value="exhibition">Exhibition</option></select><small id="savedGameTypeMessage" style="display:block;margin-top:5px;color:#c1d8e8">Game type affects season statistics, not Money Mode earnings.</small></div><div class="summary-edit-actions"><button id="editGame" class="btn secondary">✏️ Edit Stats</button><button id="deleteGame" class="btn danger hidden compact-delete">🗑 Delete Game</button></div><button id="saveGame" class="btn primary">Save Game</button><button id="discardUnsavedGame" class="btn danger hidden">Discard Unsaved Game</button><button id="closeSummary" class="btn primary hidden">Close Summary</button></div></div></div></div></div>
+<div id="protectedDeleteNote" class="protected-delete-note hidden">⭐ Protected games cannot be deleted. Unprotect this game first.</div><div class="summary-actions"><div class="actions"><div id="savedGameTypeControl" class="hidden" style="width:100%;margin:10px 0;padding:10px;border-radius:10px;background:#08253c;border:1px solid #39759a"><label for="savedGameTypeSelect" style="display:block;margin-bottom:6px;color:#e9f5ff">Game Type</label><select id="savedGameTypeSelect" style="width:100%;background:#061a2a;color:#fff"><option value="regular">Regular Season</option><option value="exhibition">Exhibition</option></select><small id="savedGameTypeMessage" style="display:block;margin-top:5px;color:#c1d8e8">Game type affects season statistics, not Money Mode earnings.</small></div><div class="summary-edit-actions"><button id="editGame" class="btn secondary">✏️ Edit Stats</button><button id="deleteGame" class="btn danger hidden compact-delete">🗑 Delete Game</button></div><button id="saveGame" class="btn primary">Save Game</button><div id="summarySyncBox" class="summary-sync-box hidden"><p id="summarySyncStatus" role="status"></p><p id="summarySaveError" class="sync-error-text" role="alert"></p><div class="sync-recovery-controls"><button id="retrySummarySync" type="button" class="btn secondary">Retry Sync</button><button id="copySummaryBackup" type="button" class="btn secondary">Copy Game Backup</button></div><textarea id="summaryBackupText" readonly class="sync-copy-text hidden" aria-label="Game backup text"></textarea></div><button id="discardUnsavedGame" class="btn danger hidden">Discard Unsaved Game</button><button id="closeSummary" class="btn primary hidden">Close Summary</button></div></div></div></div></div>
 <div id="pastGameModal" class="modal"><div class="glass sheet past-game-sheet"><div class="eyebrow">Historical entry</div><h2 style="margin:4px 0">Add Past Game</h2><p class="game-meta">Enter only what you know. Period totals become the official breakdown; no fake live play-by-play is created.</p>
 <label>Goalie</label><select id="pastGoalie"></select>
 <div class="past-two"><div><label>Opponent</label><select id="pastOpponent"><option value="">Choose opponent</option></select></div><div><label>Arena</label><select id="pastArena"><option value="">Choose arena</option></select></div></div>
@@ -4444,7 +4446,7 @@
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js';
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,sendPasswordResetEmail,updateProfile} from 'https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js';
-import {getFirestore,doc,setDoc,updateDoc,getDoc,addDoc,deleteDoc,collection,onSnapshot,serverTimestamp,enableMultiTabIndexedDbPersistence,getDocs,query,where,writeBatch,arrayUnion,Timestamp,runTransaction} from 'https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js';
+import {getFirestore,doc,setDoc,updateDoc,getDoc,getDocFromServer,addDoc,deleteDoc,collection,onSnapshot,serverTimestamp,enableMultiTabIndexedDbPersistence,getDocs,query,where,writeBatch,arrayUnion,Timestamp,runTransaction} from 'https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js';
 import {firebaseConfig} from './firebase-config.js';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let mode='login',user=null,db=null,auth=null,profileData={},teamId=null,teamData=null,memberRole=null,members=[],goalies=[],games=[],selectedGoalieId=null,dashboardSubject='player',live=null,sharedLive=null,sharedLiveDocId=null,watchingLive=false,viewedSummary=null,editingGameId=null,period='1',unsubs=[],pendingInvites=[],renameSavedState=null,opponentEmojiState=null,goalDetailEventTime=null,goalDetailTags=new Set(),dashboardLoading=true,goaliesReady=false,gamesReady=false,dashboardLoadTimer=null,dashboardMinTimer=null;
 const ready=firebaseConfig?.apiKey&&!firebaseConfig.apiKey.includes('PASTE');const pct=(s,sh)=>sh?'.'+String(Math.round(s/sh*1000)).padStart(3,'0'):'—';function gameIntensity(shots){if(shots<=15)return['Light Night','light'];if(shots<=25)return['Moderate','moderate'];if(shots<=35)return['Busy','busy'];return['Under Siege','siege']}const vib=n=>navigator.vibrate&&navigator.vibrate(n);function toast(t){let x=$('#toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),850)}function modal(id,on=true){$('#'+id).classList.toggle('open',on)}const navigationTrail=[];let navigatingBack=false;function screen(id){const previous=document.querySelector('.screen.active')?.id;if(previous&&previous!==id&&!navigatingBack){if(id==='home')navigationTrail.length=0;else navigationTrail.push(previous);}const target=$('#'+id);if(!target){console.warn('Unknown screen:',id);toast('That section is not available yet');return}$$('.screen').forEach(x=>x.classList.toggle('active',x.id===id));$$('#nav [data-screen]').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));$('#nav').classList.toggle('hidden',id==='live'||!user);if(id!=='live')render();if(id==='liveStart')renderLiveStart()}
@@ -4462,11 +4464,11 @@ function cloneLiveState(v){
   try{return JSON.parse(JSON.stringify(v))}catch{return {...v,events:Array.isArray(v.events)?[...v.events]:[]}}
 }
 function remoteActiveLive(){
-  const pending=readBackup();
-  const v=pending&&(!sharedLive||sharedLive.id===pending.id)?{...pending.payload,id:pending.id}:sharedLive;
-  if(!v||v.status==='ended')return null;
+  const p=readBackup();
+  const v=p&&p.uid===user?.uid&&p.team===teamId?{...p.payload,id:p.id,liveDocId:p.id}:sharedLive;
+  if(!v||v.status==='ended'||isConfirmedClosed(v.id||v.liveDocId))return null;
   const stamp=Date.parse(v.updatedAtISO||'');
-  if(v.status==='live'&&stamp&&Date.now()-stamp>6*60*60*1000)return null;
+  if(!p&&v.status==='live'&&stamp&&Date.now()-stamp>6*60*60*1000)return null;
   return v;
 }
 function isLiveSessionData(v){
@@ -4476,7 +4478,7 @@ function isLiveSessionData(v){
   return !!(v&&v.liveSession===true&&v.sessionVersion===2&&['live','summary'].includes(v.status));
 }
 function canScoreLive(){
-  return !!(live&&!editingGameId&&!viewedSummary&&!watchingLive&&user&&(!live.scorerId||live.scorerId===user.uid));
+  return !!(live&&!editingGameId&&!viewedSummary&&!watchingLive&&user&&(!live.scorerId||live.scorerId===user.uid)&&liveTeamId===teamId&&(!live.liveDocId||!isConfirmedClosed(live.liveDocId)));
 }
 function activeLivePayload(){
   if(!live||!user)return null;
@@ -4512,36 +4514,95 @@ function liveSummaryPayload(){
     createdBy:live.createdBy||user.uid,
     ourScore:our,
     result,
+    notes:$('#notes')?.value??live.notes??'',
     period:period||live.period||'1',
     periodStats:periodBreakdown(),
     status:'summary',
     updatedAtISO:new Date().toISOString()
   };
 }
-let sessionWrites=Promise.resolve(), syncBusy=false, syncStorageError=false, syncError='', syncFinalizing=false;
+let sessionWrites=Promise.resolve(), syncBusy=false, syncStorageError=false, syncError='', syncFinalizing=false, saveBusy=false, saveError='', liveTeamId=null;
+const confirmedClosedIds=new Set(),newLocalIds=new Set();
+function scopeGame(id){return user?.uid+':'+teamId+':'+id}
+function isConfirmedClosed(id){return !!id&&confirmedClosedIds.has(scopeGame(id))}
 function backupKey(){return user?.uid&&teamId?`crease-live-v199:${user.uid}:${teamId}`:null}
-function readBackup(){try{return JSON.parse(localStorage.getItem(backupKey())||'null')}catch{return null}}
-function writeBackup(v){try{localStorage.setItem(backupKey(),JSON.stringify(v));syncStorageError=false;return true}catch(e){syncStorageError=true;console.error('Local backup failed',e);return false}}
-function removeBackup(){try{localStorage.removeItem(backupKey())}catch(e){console.error(e)}refreshSyncStatus()}
-function refreshSyncStatus(){const el=$('#localSyncStatus');if(!el)return;const pending=readBackup();el.textContent=syncStorageError?'Local backup failed — keep app open':syncError?'Sync blocked — local copy retained':!navigator.onLine?'Offline — '+(pending?'saved on device':'no pending changes'):pending?'Syncing — saved on device':'All changes synced';el.style.color=syncStorageError||syncError?'#ff9999':pending||!navigator.onLine?'#ffc94a':'#8ce8ae'}
-function restorePendingBackup(){const p=readBackup();if(!p||p.uid!==user?.uid||p.team!==teamId)return;const remote=sharedLive;if(remote&&remote.id!==p.id){syncError='Different active game';refreshSyncStatus();return}if(!live||live.liveDocId===p.id){live=cloneLiveState(p.payload);period=live.period||'1';sharedLiveDocId=p.id;sharedLive={...live,id:p.id};}refreshSyncStatus();}
+function readBackup(){try{const k=backupKey();if(!k)return null;const p=JSON.parse(localStorage.getItem(k)||'null');return p?.key===k&&p.uid===user?.uid&&p.team===teamId?p:null}catch{return null}}
+function writeBackup(v){try{const k=backupKey();if(!k||v.key!==k)throw Error('Team changed during backup');localStorage.setItem(k,JSON.stringify(v));syncStorageError=false;return true}catch(e){syncStorageError=true;console.error('Local backup failed',e);return false}}
+function removeBackup(expected){try{const k=backupKey();if(k&&(!expected||readBackup()?.revision===expected))localStorage.removeItem(k)}catch(e){console.error(e)}refreshSyncStatus()}
+function syncFailureText(e){return [e?.code,e?.message].filter(Boolean).join(' — ')||'Unknown sync error'}
+function refreshSyncStatus(){
+ const p=readBackup(),el=$('#localSyncStatus'),summary=$('#summarySyncBox');
+ const status=syncStorageError?'Local backup failed — keep app open':syncError?'Sync blocked — '+syncError+(p?' • Local copy retained':' • Keep game open'):!navigator.onLine?'Offline — '+(p?'saved on device':'no pending changes'):p?.finalSaveToken?'Final save awaiting confirmation — saved on device':p?'Syncing — saved on device':'All changes synced';
+ const color=syncStorageError||syncError?'#ff9999':p||!navigator.onLine?'#ffc94a':'#8ce8ae';
+ if(el){el.textContent=status;el.style.color=color}
+ $('#liveSyncActions')?.classList.toggle('hidden',!canScoreLive()||(!p&&!syncError&&!syncStorageError));
+ const ownSummary=!viewedSummary&&!watchingLive&&!editingGameId&&!!live;
+ summary?.classList.toggle('hidden',!ownSummary&&!saveError);
+ if($('#summarySyncStatus')){$('#summarySyncStatus').textContent=ownSummary?status:'';$('#summarySyncStatus').style.color=color}
+ if($('#summarySaveError'))$('#summarySaveError').textContent=saveError;
+ if(p?.finalSaveToken&&ownSummary&&!saveBusy){$('#saveGame').textContent='Retry Save';for(const id of ['finalOurScore','result','notes','editGame','summaryTopResume','discardUnsavedGame'])if($('#'+id))$('#'+id).disabled=true;}
+ for(const id of ['retryLiveSync','retrySummarySync']){const b=$('#'+id);if(b)b.disabled=syncBusy||saveBusy||!!p?.finalSaveToken;}
+}
+function restorePendingBackup(){
+ const p=readBackup();if(!p||saveBusy||syncFinalizing||editingGameId||viewedSummary||watchingLive)return;
+ if(!live){live={...cloneLiveState(p.payload),liveDocId:p.id};liveTeamId=teamId;period=live.period||'1';}
+ if(live?.liveDocId===p.id){sharedLiveDocId=p.id;if(!sharedLive||sharedLive.id===p.id)sharedLive={...p.payload,id:p.id,liveDocId:p.id};}
+ refreshSyncStatus();
+}
 function flushBackup(){
  if(syncBusy||syncFinalizing||!navigator.onLine)return sessionWrites;
- const p=readBackup();if(!p||p.uid!==user?.uid||p.team!==teamId)return sessionWrites;
- syncBusy=true;syncError='';refreshSyncStatus();const ref=doc(db,'teams',p.team,'games',p.id);
- sessionWrites=runTransaction(db,async tx=>{const snap=await tx.get(ref);if(snap.exists()){const old=snap.data();if(!isLiveSessionData(old)||old.scorerId!==p.uid)throw Error('Game already closed');if((old.localRevision||null)!==p.baseRevision&&old.localRevision!==p.revision&&old.updatedAtISO!==p.baseStamp)throw Error('Newer remote game — conflict');}else if(!p.fresh)throw Error('Game no longer exists');tx.set(ref,{...p.payload,localRevision:p.revision,updatedAt:serverTimestamp(),...(!snap.exists()?{date:serverTimestamp()}:{})},{merge:true});}).then(()=>{if(backupKey()!==p.key)return;const current=readBackup();if(current?.revision===p.revision)removeBackup();else if(current?.id===p.id){current.fresh=false;current.baseRevision=p.revision;current.baseStamp=p.payload.updatedAtISO;writeBackup(current);}if(live?.liveDocId===p.id){live.localRevision=p.revision;live.updatedAtISO=p.payload.updatedAtISO;}}).catch(e=>{syncError=e.message||'Sync unavailable';console.warn('Session sync failed',e)}).finally(()=>{syncBusy=false;refreshSyncStatus();});return sessionWrites;
+ const p=readBackup();if(!p||p.finalSaveToken||isConfirmedClosed(p.id))return sessionWrites;
+ syncBusy=true;refreshSyncStatus();const ref=doc(db,'teams',p.team,'games',p.id);
+ sessionWrites=runTransaction(db,async tx=>{
+  const snap=await tx.get(ref);
+  if(snap.exists()){
+   const old=snap.data();
+   if(!isLiveSessionData(old)||old.scorerId!==p.uid)throw Error('Game already closed or owned by another scorer');
+   if((old.localRevision||null)!==p.baseRevision&&old.localRevision!==p.revision&&old.updatedAtISO!==p.baseStamp)throw Error('Newer remote game — conflict');
+  }else if(!p.fresh)throw Error('Original game record is missing');
+  const payload={...p.payload};delete payload.id;delete payload.date;delete payload.updatedAt;
+  tx.set(ref,{...payload,liveDocId:p.id,localRevision:p.revision,updatedAt:serverTimestamp(),...(!snap.exists()?{date:serverTimestamp()}:{})},{merge:true});
+ }).then(()=>{
+  if(backupKey()!==p.key)return;
+  syncError='';newLocalIds.delete(scopeGame(p.id));
+  const current=readBackup();
+  if(current?.revision===p.revision)removeBackup(p.revision);
+  else if(current?.id===p.id&&!current.finalSaveToken){current.fresh=false;current.baseRevision=p.revision;current.baseStamp=p.payload.updatedAtISO;writeBackup(current);}
+  if(live?.liveDocId===p.id){live.localRevision=p.revision;live.updatedAtISO=p.payload.updatedAtISO;}
+  if(sharedLive?.id===p.id){sharedLive.localRevision=p.revision;sharedLive.updatedAtISO=p.payload.updatedAtISO;}
+ }).catch(e=>{if(backupKey()===p.key)syncError=syncFailureText(e);console.warn('Session sync failed',e)}).finally(()=>{syncBusy=false;refreshSyncStatus();});
+ return sessionWrites;
 }
-function queueSessionWrite(status){
- if(!teamId||!canScoreLive())return Promise.resolve();
- const state=live, prior=readBackup();const fresh=!state.liveDocId&&!sharedLiveDocId;
- const ref=fresh?doc(collection(db,'teams',teamId,'games')):doc(db,'teams',teamId,'games',state.liveDocId||sharedLiveDocId);
+function queueSessionWrite(status,fromSave=false){
+ if(!teamId||!canScoreLive()||(saveBusy&&!fromSave))return Promise.resolve();
+ const state=live,prior=readBackup();
+ if(prior?.finalSaveToken){syncError='Final save awaiting confirmation — use Save Game to retry';refreshSyncStatus();return Promise.resolve();}
+ if(prior&&prior.id!==state.liveDocId){syncError='Another unfinished game is stored on this device';refreshSyncStatus();return Promise.resolve();}
+ const ref=state.liveDocId?doc(db,'teams',teamId,'games',state.liveDocId):doc(collection(db,'teams',teamId,'games'));
+ if(!state.liveDocId)newLocalIds.add(scopeGame(ref.id));
  state.liveDocId=ref.id;sharedLiveDocId=ref.id;state.status=status;
- const payload={...(status==='summary'?liveSummaryPayload():activeLivePayload()),liveSession:true,status};delete payload.updatedAt;
+ const payload={...(status==='summary'?liveSummaryPayload():activeLivePayload()),liveSession:true,status,liveDocId:ref.id};
+ delete payload.updatedAt;delete payload.id;
  const same=prior?.id===ref.id;const revision=Date.now()+'-'+Math.random().toString(36).slice(2);
- const entry={key:backupKey(),uid:user.uid,team:teamId,id:ref.id,fresh:same?prior.fresh:fresh,baseRevision:same?prior.baseRevision:state.localRevision||null,baseStamp:same?prior.baseStamp:state.updatedAtISO||null,revision,payload};
+ const entry={key:backupKey(),uid:user.uid,team:teamId,id:ref.id,fresh:same?prior.fresh:newLocalIds.has(scopeGame(ref.id)),baseRevision:same?prior.baseRevision:state.localRevision||null,baseStamp:same?prior.baseStamp:state.updatedAtISO||null,revision,payload};
  sharedLive={...payload,id:ref.id,liveDocId:ref.id};
- if(!writeBackup(entry)){toast('Local backup failed — keep game open');return Promise.resolve();}refreshSyncStatus();return flushBackup();
+ if(!writeBackup(entry)){toast('Local backup failed — keep game open');refreshSyncStatus();return Promise.resolve();}
+ refreshSyncStatus();return flushBackup();
 }
+function copyGameBackup(summary){
+ let p=readBackup();
+ if((!p||syncStorageError)&&canScoreLive()){
+  const payload=summary?liveSummaryPayload():activeLivePayload();delete payload.updatedAt;
+  p={key:backupKey(),uid:user.uid,team:teamId,id:live.liveDocId||'',fresh:!live.liveDocId,baseRevision:live.localRevision||null,baseStamp:live.updatedAtISO||null,revision:Date.now()+'-export',payload};
+ }
+ if(!p){toast('No local game backup available');return}
+ const text=JSON.stringify(p),box=$('#'+(summary?'summaryBackupText':'liveBackupText'));
+ const fallback=()=>{box.classList.remove('hidden');box.value=text;box.focus();box.select();toast('Select and copy the backup text');};
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>toast('Game backup copied')).catch(fallback);else fallback();
+}
+function retryLocalSync(){refreshSyncStatus();return flushBackup();}
+$('#retryLiveSync').onclick=retryLocalSync;$('#retrySummarySync').onclick=retryLocalSync;
+$('#copyLiveBackup').onclick=()=>copyGameBackup(false);$('#copySummaryBackup').onclick=()=>copyGameBackup(true);
 window.addEventListener('online',()=>{refreshSyncStatus();flushBackup()});window.addEventListener('offline',refreshSyncStatus);setInterval(()=>{refreshSyncStatus();if(readBackup())flushBackup()},2500);
 function publishLiveSummary(){return queueSessionWrite('summary')}
 function showSpectatorSummary(remote){
@@ -4600,6 +4661,7 @@ function openCurrentLiveGame(){
   if(remote.scorerId===user?.uid){
     watchingLive=false;
     live=cloneLiveState(remote);
+    live.liveDocId=remote.id||remote.liveDocId;sharedLiveDocId=live.liveDocId;liveTeamId=teamId;
     period=live.period||'1';
 
     if(remote.status==='summary'){
@@ -4643,10 +4705,10 @@ function handleRemoteLiveUpdate(){
   const remote=remoteActiveLive();
 
   // Restore the scorer's own active game after a refresh.
-  if(remote&&remote.status==='live'&&remote.scorerId===user?.uid&&!watchingLive&&!live){
+  if(remote&&remote.status==='live'&&remote.scorerId===user?.uid&&!watchingLive&&!live&&!saveBusy&&!syncFinalizing&&!isConfirmedClosed(remote.id||remote.liveDocId)){
     live=cloneLiveState(remote);
     sharedLiveDocId=remote.id||remote.liveDocId||sharedLiveDocId;
-    live.liveDocId=sharedLiveDocId;
+    live.liveDocId=sharedLiveDocId;liveTeamId=teamId;
     period=live.period||'1';
   }
 
@@ -4732,7 +4794,7 @@ async function rememberTeamWorkspace(id,name){
 }
 async function changeTeamWorkspace(id){
   if(!id||id===teamId)return;
-  if(live||remoteActiveLive()){toast('Finish and save the LIVE game before switching teams');return}
+  if(saveBusy||syncBusy||live||remoteActiveLive()||readBackup()){toast('Finish and save the LIVE game before switching teams');return}
   const member=await getDoc(doc(db,'teams',id,'members',user.uid));
   if(!member.exists())throw new Error('You are not a member of that team');
   await setDoc(doc(db,'users',user.uid),{activeTeamId:id},{merge:true});
@@ -4997,9 +5059,9 @@ function openDashboardPlayerPicker(){
 }
 
 function aggregate(gid){const gs=statsGameList().map(g=>appearanceGameForGoalie(g,gid)).filter(Boolean),s=gs.reduce((a,g)=>a+Number(g.saves||0),0),ga=gs.reduce((a,g)=>a+Number(g.goals||0),0),shots=s+ga;return{games:gs,gp:gs.length,s,ga,shots,sv:pct(s,shots),w:gs.filter(g=>g.result==='Win').length,l:gs.filter(g=>String(g.result).includes('Loss')).length,t:gs.filter(g=>g.result==='Tie').length}}
-async function loadWorkspace(){cleanup(true);const restored=hydrateDashboardCache();if(!restored)startDashboardLoading();try{const u=await getDoc(doc(db,'users',user.uid));profileData=u.exists()?u.data():profileData||{};teamId=profileData.activeTeamId||null;if(!teamId){setDashboardLoading(false);render();openSetupIfNeeded();return}const [t,m]=await Promise.all([getDoc(doc(db,'teams',teamId)),getDoc(doc(db,'teams',teamId,'members',user.uid))]);if(!t.exists()||!m.exists()){teamId=null;try{localStorage.removeItem(dashboardCacheKey())}catch{}await setDoc(doc(db,'users',user.uid),{activeTeamId:null},{merge:true});setDashboardLoading(false);render();openSetupIfNeeded();return}teamData=t.data();memberRole=m.data().role;try{startLeagueSync()}catch(e){console.warn('League sync initialization failed',e)}saveDashboardCache();if(restored){setDashboardLoading(false);render()}unsubs.push(onSnapshot(doc(db,'teams',teamId),snap=>{if(!snap.exists())return;teamData=snap.data();saveDashboardCache();render();renderTeam()}));unsubs.push(onSnapshot(collection(db,'teams',teamId,'members'),s=>{members=s.docs.map(d=>({id:d.id,...d.data()}));renderTeam()}));unsubs.push(onSnapshot(collection(db,'teams',teamId,'goalies'),s=>{goalies=s.docs.map(d=>({id:d.id,...d.data()}));if(!goalies.some(g=>g.id===selectedGoalieId))selectedGoalieId=goalies[0]?.id||null;loadDashboardSelection();goaliesReady=true;saveDashboardCache();render();maybeFinishDashboardLoading()},e=>{console.warn('Goalie data unavailable',e);goaliesReady=true;maybeFinishDashboardLoading()}));unsubs.push(onSnapshot(collection(db,'teams',teamId,'games'),s=>{
-  const all=s.docs.map(d=>({id:d.id,...d.data()}));
-  const liveDocs=all.filter(isLiveSessionData).sort((a,b)=>String(b.updatedAtISO||'').localeCompare(String(a.updatedAtISO||'')));
+async function loadWorkspace(){cleanup(true);const restored=hydrateDashboardCache();if(!restored)startDashboardLoading();try{const u=await getDoc(doc(db,'users',user.uid));profileData=u.exists()?u.data():profileData||{};teamId=profileData.activeTeamId||null;if(live&&liveTeamId!==teamId&&!editingGameId&&!watchingLive){live=null;sharedLive=null;sharedLiveDocId=null;syncError='';saveError='';syncStorageError=false;}restorePendingBackup();if(!teamId){setDashboardLoading(false);render();openSetupIfNeeded();return}const [t,m]=await Promise.all([getDoc(doc(db,'teams',teamId)),getDoc(doc(db,'teams',teamId,'members',user.uid))]);if(!t.exists()||!m.exists()){teamId=null;try{localStorage.removeItem(dashboardCacheKey())}catch{}await setDoc(doc(db,'users',user.uid),{activeTeamId:null},{merge:true});setDashboardLoading(false);render();openSetupIfNeeded();return}teamData=t.data();memberRole=m.data().role;try{startLeagueSync()}catch(e){console.warn('League sync initialization failed',e)}saveDashboardCache();if(restored){setDashboardLoading(false);render()}unsubs.push(onSnapshot(doc(db,'teams',teamId),snap=>{if(!snap.exists())return;teamData=snap.data();saveDashboardCache();render();renderTeam()}));unsubs.push(onSnapshot(collection(db,'teams',teamId,'members'),s=>{members=s.docs.map(d=>({id:d.id,...d.data()}));renderTeam()}));unsubs.push(onSnapshot(collection(db,'teams',teamId,'goalies'),s=>{goalies=s.docs.map(d=>({id:d.id,...d.data()}));if(!goalies.some(g=>g.id===selectedGoalieId))selectedGoalieId=goalies[0]?.id||null;loadDashboardSelection();goaliesReady=true;saveDashboardCache();render();maybeFinishDashboardLoading()},e=>{console.warn('Goalie data unavailable',e);goaliesReady=true;maybeFinishDashboardLoading()}));unsubs.push(onSnapshot(collection(db,'teams',teamId,'games'),s=>{
+  const all=s.docs.map(d=>({...d.data(),id:d.id}));
+  const liveDocs=all.filter(g=>isLiveSessionData(g)&&!isConfirmedClosed(g.id)).sort((a,b)=>String(b.updatedAtISO||'').localeCompare(String(a.updatedAtISO||'')));
   sharedLive=liveDocs[0]||null;
   if(sharedLive){
     sharedLiveDocId=sharedLive.scorerId===user?.uid?sharedLive.id:sharedLiveDocId;
@@ -5009,7 +5071,11 @@ async function loadWorkspace(){cleanup(true);const restored=hydrateDashboardCach
   }
   games=all.filter(g=>g.liveSession!==true).sort((a,b)=>(b.date?.seconds||0)-(a.date?.seconds||0));
   const pendingBackup=readBackup();
-  if(pendingBackup&&!s.metadata.fromCache&&all.some(g=>g.id===pendingBackup.id&&!isLiveSessionData(g))){syncError="Game already saved remotely — local copy retained";}else restorePendingBackup();
+  if(!s.metadata.fromCache&&!s.metadata.hasPendingWrites&&!pendingBackup&&!syncStorageError&&!saveBusy&&!watchingLive&&!editingGameId&&live?.liveDocId&&all.some(g=>g.id===live.liveDocId&&g.liveSession!==true)){
+    confirmedClosedIds.add(scopeGame(live.liveDocId));live=null;sharedLiveDocId=sharedLive?.id||null;
+  }
+  if(pendingBackup&&!s.metadata.fromCache&&all.some(g=>g.id===pendingBackup.id&&!isLiveSessionData(g))&&!pendingBackup.finalSaveToken){syncError="Game already saved remotely — local copy retained";}
+  restorePendingBackup();
   handleRemoteLiveUpdate();
   renderLiveStart();
   renderDashboardLiveIndicator();
@@ -6187,7 +6253,7 @@ $('#rotationToggle').onclick=()=>{if(!rotationEnabledSetup()){populateRotationGo
 function renderDashboardLiveIndicator(){
   const card=$('#dashboardSyncCard'),pill=$('#dashboardSyncStatus'),season=$('#seasonStatus');
   if(!card||!pill||!season)return;
-  const remote=(canScoreLive()&&['live','summary'].includes(live.status))?{...live,scorerId:user.uid}:remoteActiveLive();
+  const remote=(canScoreLive()&&!readBackup()&&['live','summary'].includes(live.status))?{...live,scorerId:user.uid}:remoteActiveLive();
   const active=!!(remote&&remote.status==='live');
   const unsaved=remote?.status==='summary'&&remote.scorerId===user?.uid;
   const own=remote?.scorerId===user?.uid; card.querySelector('.sync-label').textContent=unsaved?'Game Not Saved':active&&own?'Resume Live Game':'Live Team Sync';
@@ -6196,7 +6262,7 @@ function renderDashboardLiveIndicator(){
 
   card.classList.toggle('is-live',active);
   pill.textContent=unsaved?'UNSAVED GAME':active?'LIVE':'SYNCED';
-  if(unsaved){season.textContent=`${remote.goalieName||'Goalie'} vs ${remote.opponent||'Opponent'} • Recover & Save Game`;card.onclick=()=>{if(canScoreLive()&&live.status==='summary'){renderGameSummary();modal('finishModal');}else restoreOwnSummary(remote);};return;}
+  if(unsaved){season.textContent=`${remote.goalieName||'Goalie'} vs ${remote.opponent||'Opponent'} • Recover & Save Game`;card.onclick=()=>{if(canScoreLive()&&live.status==='summary'&&!readBackup()?.finalSaveToken){renderGameSummary();refreshSyncStatus();modal('finishModal');}else restoreOwnSummary(remote);};return;}
 
   if(active){
     const score=`${Number(remote.ourScore||0)}-${Number(remote.goals||0)}`;
@@ -6218,7 +6284,7 @@ function restoreOwnSummary(remote){
   watchingLive=false;
   live=cloneLiveState(remote);
   sharedLiveDocId=remote.id||remote.liveDocId||sharedLiveDocId;
-  live.liveDocId=sharedLiveDocId;
+  live.liveDocId=sharedLiveDocId;liveTeamId=teamId;
   period=live.period||'1';
   $('#summaryTopClose')?.classList.add('hidden');
   $('#finishModal')?.classList.remove('spectator-summary');
@@ -6229,7 +6295,8 @@ function restoreOwnSummary(remote){
   $('#result').value=remote.result || (Number(remote.ourScore||0)>Number(remote.goals||0)?'Win':Number(remote.ourScore||0)<Number(remote.goals||0)?'Loss':'Tie');
   $('#notes').value=remote.notes||'';
   renderGameSummary();
-  modal('finishModal');
+  if(readBackup()?.finalSaveToken){$('#saveGame').textContent='Retry Save';for(const id of ['finalOurScore','result','notes','editGame','summaryTopResume','discardUnsavedGame'])if($('#'+id))$('#'+id).disabled=true;}
+  refreshSyncStatus();modal('finishModal');
   return true;
 }
 function renderLiveStart(){const resume=$('#resumeGameCard'),summary=$('#lastSummaryCard');if(!resume)return;const remote=remoteActiveLive();const ownRemote=remote&&['live','summary'].includes(remote.status)&&remote.scorerId===user?.uid;const ownLocalLive=canScoreLive()&&live.status!=='summary';resume.classList.toggle('show',ownLocalLive||!!ownRemote);if(ownLocalLive){const events=live.events?.length||0;$('#resumeGameText').textContent=`${live.goalieName||'Goalie'} vs ${live.opponent||'Opponent'} • ${events} event${events===1?'':'s'} recorded`;}else if(ownRemote){const events=remote.events?.length||0;$('#resumeGameText').textContent=remote.status==='summary'?`${remote.goalieName||'Goalie'} vs ${remote.opponent||'Opponent'} • Recover & save this game`:`${remote.goalieName||'Goalie'} vs ${remote.opponent||'Opponent'} • ${events} event${events===1?'':'s'} recorded`;}const last=games[0];summary?.classList.toggle('show',!!last);if(summary)summary.dataset.gameId=last?.id||'';if(last){const shots=Number(last.saves||0)+Number(last.goals||0);$('#lastSummaryText').textContent=`${last.goalieName||'Goalie'} vs ${last.opponent||'Opponent'} • ${pct(Number(last.saves||0),shots)} save percentage`;}}async function openNewGame(){
@@ -6245,18 +6312,8 @@ function renderLiveStart(){const resume=$('#resumeGameCard'),summary=$('#lastSum
     toast('Finish saving this game before starting a new one');
     return;
   }
-  if(remote&&remote.status==='live'&&remote.scorerId===user?.uid){
-    const ok=confirm('You still have an unfinished game.\n\nStart a NEW game and close the unfinished one?\n\nChoose Cancel if you want to use Continue Game instead.');
-    if(!ok){screen('liveStart');return}
-    try{
-      const staleId=remote.id||remote.liveDocId;
-      if(staleId)await setDoc(doc(db,'teams',teamId,'games',staleId),{status:'ended',liveSession:true,updatedAt:serverTimestamp(),updatedAtISO:new Date().toISOString()},{merge:true});
-    }catch(e){
-      console.error('Could not close unfinished game',e);
-      toast('Could not close the unfinished game yet');
-      return;
-    }
-    sharedLive=null;sharedLiveDocId=null;live=null;watchingLive=false;
+  if((remote&&remote.status==='live'&&remote.scorerId===user?.uid)||canScoreLive()||readBackup()){
+    screen('liveStart');toast('Recover or finish the existing game first');return;
   }
   if(memberRole==='viewer'){toast('Viewers cannot add games');return}
   if(!goalies.length){
@@ -6315,7 +6372,7 @@ $('#savePastGame')?.addEventListener('click',async()=>{
   btn.disabled=true;btn.textContent='Saving…';try{const ref=await addDoc(collection(db,'teams',teamId,'games'),gameData);rememberGameOption('opponentOptions',opponent);rememberGameOption('arenaOptions',gameData.arena);modal('pastGameModal',false);toast('Past game added');screen('games')}catch(e){console.error(e);$('#pastGameMsg').textContent=`Could not save past game${e?.code?' • '+e.code:''}`;}finally{btn.disabled=false;btn.textContent='Save Past Game'}
 });
 $('#newGameHome').onclick=openNewGame;
-$('#newGameGames').onclick=openNewGame;$('#manageOpponentsFromGame').onclick=openNewGameOpponentManager;$('#startGame').onclick=async()=>{const pending=remoteActiveLive();if(pending?.status==='summary'&&pending.scorerId===user?.uid){modal('gameModal',false);restoreOwnSummary(pending);toast('Finish saving this game before starting a new one');return}const gid=$('#gameGoalie').value,g=goalies.find(x=>x.id===gid);if(!g)return toast('Choose a player');if(!validTournament('game'))return;const opponent=$('#opponent').value.trim(),arena=$('#arena').value.trim();selectedGoalieId=gid;watchingLive=false;const goalieGame=(g.position||'goalie')==='goalie',rotationRequested=goalieGame&&rotationEnabledSetup(),secondId=rotationRequested?$('#rotationGoalie2').value:null,second=secondId?goalieById(secondId):null;if(rotationRequested&&!second)return toast('Choose the second goalie');const goalieRotation=!!(rotationRequested&&second&&second.id!==gid),goalieRoster=goalieGame?(goalieRotation?[{id:g.id,name:g.name},{id:second.id,name:second.name}]:[{id:g.id,name:g.name}]):[],moneyMode=goalieGame&&moneySetupEnabled(),moneyRates=moneyRatesFromSetup();live={goalieId:gid,goalieName:g.name,primaryGoalieId:gid,primaryGoalieName:g.name,activeGoalieId:gid,activeGoalieName:g.name,goalieRotation,goalieRoster,playerPosition:g.position||'goalie',opponent,arena,gameType:$('#gameType').value,...tournamentFields('game'),gameDate:$('#gameDate').value||new Date().toISOString().slice(0,10),ourScore:0,ourShots:0,saves:0,goals:0,breakaways:0,breakawaySaves:0,breakawayNoShots:0,playerGoals:0,assists:0,playerShots:0,opponentScore:0,period:'1',events:[],moneyMode,moneyRates,moneyEarned:0,moneyRegularSaves:0,moneyHighDangerSaves:0,moneyBreakawayPaidSaves:0,scorerId:user.uid,scorerName:profileData.displayName||user.displayName||user.email,createdBy:user.uid};rememberGameOption('opponentOptions',opponent);rememberGameOption('arenaOptions',arena);period='1';$('#liveTeamEmoji').textContent=teamData?.emoji||'🛡️';$('#liveTeamName').textContent=teamData?.name||'Your Team';live.opponentEmoji=opponentEmoji(live.opponent);$('#liveOppEmoji').textContent=live.opponentEmoji;$('#liveOpp').textContent=live.opponent||'Opponent';$('#ourScore').textContent=live.ourScore;const liveMeta=$('#liveMeta');if(liveMeta)liveMeta.textContent=[live.gameType,live.arena].filter(Boolean).join(' • ');lastMoneyStandardEvent=null;lastMoneySaveTap=0;modal('gameModal',false);screen('live');applyLiveMode();updateLive();publishActiveLive()};function goalieRating(saves,goals){const shots=saves+goals,sv=shots?saves/shots:0;if(goals===0&&shots>0)return'★★★★★ Shutout';if(sv>=.95)return'★★★★★ Outstanding';if(sv>=.92)return'★★★★ Great Game';if(sv>=.88)return'★★★ Solid Game';if(shots>=35)return'★★ Battled Hard';return'★★ Tough Night'}function periodBreakdown(){return['1','2','3','OT'].map(p=>{const es=(live?.events||[]).filter(e=>e.period===p),s=es.reduce((n,e)=>n+Number(e.saves||0),0),g=es.reduce((n,e)=>n+Number(e.goals||0),0),ours=es.reduce((n,e)=>n+Number(e.ourShots||0),0);return{period:p,saves:s,goals:g,ourShots:ours}})}function periodTable(periods){const rows=(periods||[]).map(x=>{const saves=Number(x.saves||0),goals=Number(x.goals||0),shots=Number(x.shots??(saves+goals)),ourShots=Number(x.ourShots||0),label=x.period==='OT'?'OT':x.period+(x.period==='1'?'st':x.period==='2'?'nd':'rd'),sv=shots?(saves/shots).toFixed(3).replace(/^0/,''):'.000';return{label,ourShots,shots,saves,goals,sv}}),totals=rows.reduce((a,x)=>{a.ourShots+=x.ourShots;a.shots+=x.shots;a.saves+=x.saves;a.goals+=x.goals;return a},{ourShots:0,shots:0,saves:0,goals:0}),totalSv=totals.shots?(totals.saves/totals.shots).toFixed(3).replace(/^0/,''):'.000';return`<table class="period-table period-table-six"><thead><tr><th>Period</th><th>Our Shots</th><th>Shots Faced</th><th>Saves</th><th>GA</th><th>Save %</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.label}</td><td>${x.ourShots}</td><td>${x.shots}</td><td>${x.saves}</td><td>${x.goals}</td><td class="period-pct">${x.sv}</td></tr>`).join('')}<tr class="period-total-row"><td><strong>Total</strong></td><td><strong>${totals.ourShots}</strong></td><td><strong>${totals.shots}</strong></td><td><strong>${totals.saves}</strong></td><td><strong>${totals.goals}</strong></td><td class="period-pct"><strong>${totalSv}</strong></td></tr></tbody></table>`}function renderSummaryShotAndGoalDetails(g){
+$('#newGameGames').onclick=openNewGame;$('#manageOpponentsFromGame').onclick=openNewGameOpponentManager;$('#startGame').onclick=async()=>{const pending=remoteActiveLive();if(pending||canScoreLive()||readBackup()){modal('gameModal',false);if(pending?.status==='summary'&&pending.scorerId===user?.uid)restoreOwnSummary(pending);else screen('liveStart');toast('Finish or recover the existing game first');return}const gid=$('#gameGoalie').value,g=goalies.find(x=>x.id===gid);if(!g)return toast('Choose a player');if(!validTournament('game'))return;const opponent=$('#opponent').value.trim(),arena=$('#arena').value.trim();selectedGoalieId=gid;watchingLive=false;const goalieGame=(g.position||'goalie')==='goalie',rotationRequested=goalieGame&&rotationEnabledSetup(),secondId=rotationRequested?$('#rotationGoalie2').value:null,second=secondId?goalieById(secondId):null;if(rotationRequested&&!second)return toast('Choose the second goalie');const goalieRotation=!!(rotationRequested&&second&&second.id!==gid),goalieRoster=goalieGame?(goalieRotation?[{id:g.id,name:g.name},{id:second.id,name:second.name}]:[{id:g.id,name:g.name}]):[],moneyMode=goalieGame&&moneySetupEnabled(),moneyRates=moneyRatesFromSetup();liveTeamId=teamId;live={goalieId:gid,goalieName:g.name,primaryGoalieId:gid,primaryGoalieName:g.name,activeGoalieId:gid,activeGoalieName:g.name,goalieRotation,goalieRoster,playerPosition:g.position||'goalie',opponent,arena,gameType:$('#gameType').value,...tournamentFields('game'),gameDate:$('#gameDate').value||new Date().toISOString().slice(0,10),ourScore:0,ourShots:0,saves:0,goals:0,breakaways:0,breakawaySaves:0,breakawayNoShots:0,playerGoals:0,assists:0,playerShots:0,opponentScore:0,period:'1',events:[],moneyMode,moneyRates,moneyEarned:0,moneyRegularSaves:0,moneyHighDangerSaves:0,moneyBreakawayPaidSaves:0,scorerId:user.uid,scorerName:profileData.displayName||user.displayName||user.email,createdBy:user.uid};rememberGameOption('opponentOptions',opponent);rememberGameOption('arenaOptions',arena);period='1';$('#liveTeamEmoji').textContent=teamData?.emoji||'🛡️';$('#liveTeamName').textContent=teamData?.name||'Your Team';live.opponentEmoji=opponentEmoji(live.opponent);$('#liveOppEmoji').textContent=live.opponentEmoji;$('#liveOpp').textContent=live.opponent||'Opponent';$('#ourScore').textContent=live.ourScore;const liveMeta=$('#liveMeta');if(liveMeta)liveMeta.textContent=[live.gameType,live.arena].filter(Boolean).join(' • ');lastMoneyStandardEvent=null;lastMoneySaveTap=0;modal('gameModal',false);screen('live');applyLiveMode();updateLive();publishActiveLive()};function goalieRating(saves,goals){const shots=saves+goals,sv=shots?saves/shots:0;if(goals===0&&shots>0)return'★★★★★ Shutout';if(sv>=.95)return'★★★★★ Outstanding';if(sv>=.92)return'★★★★ Great Game';if(sv>=.88)return'★★★ Solid Game';if(shots>=35)return'★★ Battled Hard';return'★★ Tough Night'}function periodBreakdown(){return['1','2','3','OT'].map(p=>{const es=(live?.events||[]).filter(e=>e.period===p),s=es.reduce((n,e)=>n+Number(e.saves||0),0),g=es.reduce((n,e)=>n+Number(e.goals||0),0),ours=es.reduce((n,e)=>n+Number(e.ourShots||0),0);return{period:p,saves:s,goals:g,ourShots:ours}})}function periodTable(periods){const rows=(periods||[]).map(x=>{const saves=Number(x.saves||0),goals=Number(x.goals||0),shots=Number(x.shots??(saves+goals)),ourShots=Number(x.ourShots||0),label=x.period==='OT'?'OT':x.period+(x.period==='1'?'st':x.period==='2'?'nd':'rd'),sv=shots?(saves/shots).toFixed(3).replace(/^0/,''):'.000';return{label,ourShots,shots,saves,goals,sv}}),totals=rows.reduce((a,x)=>{a.ourShots+=x.ourShots;a.shots+=x.shots;a.saves+=x.saves;a.goals+=x.goals;return a},{ourShots:0,shots:0,saves:0,goals:0}),totalSv=totals.shots?(totals.saves/totals.shots).toFixed(3).replace(/^0/,''):'.000';return`<table class="period-table period-table-six"><thead><tr><th>Period</th><th>Our Shots</th><th>Shots Faced</th><th>Saves</th><th>GA</th><th>Save %</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.label}</td><td>${x.ourShots}</td><td>${x.shots}</td><td>${x.saves}</td><td>${x.goals}</td><td class="period-pct">${x.sv}</td></tr>`).join('')}<tr class="period-total-row"><td><strong>Total</strong></td><td><strong>${totals.ourShots}</strong></td><td><strong>${totals.shots}</strong></td><td><strong>${totals.saves}</strong></td><td><strong>${totals.goals}</strong></td><td class="period-pct"><strong>${totalSv}</strong></td></tr></tbody></table>`}function renderSummaryShotAndGoalDetails(g){
   if(!g)return;
   const againstShots=Number(g.saves||0)+personalGoalsAgainst(g);
   $('#summaryOurShotsLabel').textContent=`${teamData?.name||'Our Team'} shots`;
@@ -6522,7 +6579,7 @@ async function updateSavedGameFlag(field,value){
   }catch(e){console.error('Could not update game flag',e);toast('Could not update game')}
 }
 function setSummaryMode(saved){
-  viewedSummary=saved||null;
+  viewedSummary=saved||null;saveError='';$('#summaryBackupText')?.classList.add('hidden');refreshSyncStatus();
   requestAnimationFrame(()=>{
     const summary=$('#gameSummary');
     if(summary){
@@ -6534,7 +6591,7 @@ function setSummaryMode(saved){
     $('#summaryHero')?.scrollIntoView({block:'start',behavior:'instant'});
   });$('#editGame').classList.remove('hidden');$('#deleteGame')?.classList.add('hidden');
 const summaryDelete=$('#deleteGame'),summaryEditActions=$('.summary-edit-actions');
-if(summaryDelete&&summaryEditActions&&!summaryEditActions.contains(summaryDelete))summaryEditActions.appendChild(summaryDelete);$('#saveGame').classList.toggle('hidden',!!saved);$('#discardUnsavedGame')?.classList.toggle('hidden',!!saved||!!editingGameId);$('#closeSummary').classList.remove('hidden');$('#closeSummary').textContent=saved?'Back to previous screen':editingGameId?'Cancel changes':'Return to Dashboard';$('#summaryTopClose')?.classList.toggle('hidden',!saved&&!editingGameId);$('#summaryTopResume')?.classList.toggle('hidden',!!saved||!!editingGameId||watchingLive);$('.summary-kicker').textContent=saved?'Game Complete':editingGameId?'Edit Game':'Game Summary — Not Yet Saved';$('#result').disabled=!!saved;$('#finalOurScore').disabled=!!saved;$('#notes').disabled=!!saved;$('#editGame').textContent=saved?'✏️ Edit Stats':'↻ Resume Tracking';$('#saveGame').textContent=editingGameId?'Save Changes':'Save Game';}async function updateSavedGameType(gameId,type){
+if(summaryDelete&&summaryEditActions&&!summaryEditActions.contains(summaryDelete))summaryEditActions.appendChild(summaryDelete);$('#saveGame').classList.toggle('hidden',!!saved);$('#discardUnsavedGame')?.classList.toggle('hidden',!!saved||!!editingGameId);$('#closeSummary').classList.remove('hidden');$('#closeSummary').textContent=saved?'Back to previous screen':editingGameId?'Cancel changes':'Return to Dashboard';$('#summaryTopClose')?.classList.toggle('hidden',!saved&&!editingGameId);$('#summaryTopResume')?.classList.toggle('hidden',!!saved||!!editingGameId||watchingLive);$('.summary-kicker').textContent=saved?'Game Complete':editingGameId?'Edit Game':'Game Summary — Not Yet Saved';$('#result').disabled=!!saved;$('#finalOurScore').disabled=!!saved;$('#notes').disabled=!!saved;$('#editGame').textContent=saved?'✏️ Edit Stats':'↻ Resume Tracking';$('#saveGame').textContent=editingGameId?'Save Changes':'Save Game';for(const id of ['editGame','summaryTopResume','discardUnsavedGame'])if($('#'+id))$('#'+id).disabled=false;refreshSyncStatus();}async function updateSavedGameType(gameId,type){
  if(!user||!teamId||!gameId)return;
  const select=$('#savedGameTypeSelect'),msg=$('#savedGameTypeMessage');
  if(select)select.disabled=true;
@@ -6571,7 +6628,7 @@ if(result==='Loss'){
 }}$('#closeSummary').onclick=()=>{if($('#saveGame').disabled)return;const pending=!viewedSummary&&!editingGameId&&!watchingLive&&live?.status==='summary';if(editingGameId&&!confirm('Leave without saving changes?'))return;$('#finishModal')?.classList.remove('stats-editing');const spectator=$('#finishModal')?.classList.contains('spectator-summary');if(editingGameId){editingGameId=null;live=null;}modal('finishModal',false);$('#summaryTopClose')?.classList.add('hidden');$('#finishModal')?.classList.remove('spectator-summary');setSummaryMode(null);if(spectator){watchingLive=false;live=null;screen('liveStart')}else if(pending){releaseCreaseWakeLock();screen('home')}};$('#summaryTopClose').onclick=()=>$('#closeSummary')?.click();$('#summaryTopResume').onclick=()=>$('#editGame').click();$('#finish').onclick=async()=>{if(!canScoreLive())return;$('#summaryTopClose')?.classList.add('hidden');$('#finishModal')?.classList.remove('spectator-summary');setSummaryMode(null);refreshGameFlags(null);$('#finalOurScore').value=live.ourScore;$('#finalAgainstScore').value=Number(live.goals||0);const against=Number(live.goals||0),our=Number(live.ourScore||0);$('#result').value=our>against?'Win':our<against?'Loss':'Tie';renderGameSummary();modal('finishModal');await publishLiveSummary();
 if(our>against)setTimeout(launchSummaryConfetti,80);
 if(against===0)setTimeout(launchSummaryShutoutLasers,320);
-if(our<against)setTimeout(launchSummaryCryingRain,180)};$('#finalOurScore').addEventListener('input',()=>{renderGameSummary();if(canScoreLive())publishLiveSummary()});$('#finalAgainstScore').disabled=true;$('#result').addEventListener('change',()=>{renderGameSummary();if(canScoreLive())publishLiveSummary();if($('#result').value==='Win')launchSummaryConfetti()});$('#summaryGoalTypesList').onclick=e=>{
+if(our<against)setTimeout(launchSummaryCryingRain,180)};$('#finalOurScore').addEventListener('input',()=>{renderGameSummary();if(canScoreLive())publishLiveSummary()});$('#finalAgainstScore').disabled=true;$('#result').addEventListener('change',()=>{renderGameSummary();if(canScoreLive())publishLiveSummary();if($('#result').value==='Win')launchSummaryConfetti()});$('#notes').addEventListener('change',()=>{if(canScoreLive()&&!readBackup()?.finalSaveToken)publishLiveSummary()});$('#summaryGoalTypesList').onclick=e=>{
   const row=e.target.closest('.summary-goal-row.editable');
   if(!row)return;
   if(e.target.closest('.summary-goal-delete')){e.preventDefault();e.stopPropagation();deleteSummaryGoal(row.dataset.goalTime||'');return}
@@ -6579,21 +6636,36 @@ if(our<against)setTimeout(launchSummaryCryingRain,180)};$('#finalOurScore').addE
 };bindSummaryNumberEditor('editOurScore','editOurScoreValue','ourScore');bindSummaryNumberEditor('editSaves','editSavesValue','saves');bindSummaryNumberEditor('editGoalsAgainst','editGoalsAgainstValue','goals');bindSummaryNumberEditor('editOurShots','editOurShotsValue','ourShots');
 $('#toggleProtectedGame').onclick=async()=>{const g=viewedSummary;if(!g?.id)return toast('Save the game first');if(g.protectedGame&&!confirm('Remove protection from this game?\n\nIt will be possible to delete it after protection is removed.'))return;await updateSavedGameFlag('protectedGame',!g.protectedGame)};
 $('#togglePlayerOfGame').onclick=async()=>{const g=viewedSummary;if(!g?.id)return toast('Save the game first');await updateSavedGameFlag('playerOfGame',!g.playerOfGame)};
-$('#deleteEditingGame').onclick=async()=>{const id=editingGameId;if(!id||!teamId||!['owner','editor','statistician'].includes(memberRole))return;const g=games.find(x=>x.id===id)||live;if(g?.protectedGame){toast('This game is protected — unprotect it before deleting');return}const label=[g?.opponent||'Opponent',g?.gameDate||''].filter(Boolean).join(' • ');if(!confirm(`Delete this game${label?` (${label})`:''}?\n\nThis permanently removes it from season history and statistics. This cannot be undone.`))return;const btn=$('#deleteEditingGame');btn.disabled=true;btn.textContent='Deleting…';try{await deleteDoc(doc(db,'teams',teamId,'games',id));games=games.filter(x=>x.id!==id);saveDashboardCache();editingGameId=null;viewedSummary=null;live=null;sharedLive=null;sharedLiveDocId=null;watchingLive=false;render();screen('games');toast('Game deleted from season')}catch(e){console.error('Delete game failed',e);toast(`Could not delete game${e?.code?` • ${e.code}`:''}`)}finally{btn.disabled=false;btn.textContent='🗑 Delete This Game'}};$('#deleteGame').onclick=async()=>{const g=viewedSummary||(editingGameId?(games.find(x=>x.id===editingGameId)||{...live,id:editingGameId}):null);if(!g?.id||!teamId||!['owner','editor','statistician'].includes(memberRole))return;if(g.protectedGame){toast('This game is protected — unprotect it before deleting');return}const label=[g.opponent||'Opponent',g.gameDate||''].filter(Boolean).join(' • ');if(!confirm(`Delete this game${label?` (${label})`:''}?\n\nThis permanently removes it from season history and statistics. This cannot be undone.`))return;const btn=$('#deleteGame');btn.disabled=true;btn.textContent='Deleting…';try{await deleteDoc(doc(db,'teams',teamId,'games',g.id));games=games.filter(x=>x.id!==g.id);saveDashboardCache();viewedSummary=null;editingGameId=null;live=null;modal('finishModal',false);setSummaryMode(null);render();screen('games');toast('Game deleted from season')}catch(e){console.error('Delete game failed',e);toast(`Could not delete game${e?.code?` • ${e.code}`:''}`)}finally{btn.disabled=false;btn.textContent='🗑 Delete Game'}};$('#editGame').onclick=()=>{if(viewedSummary){if(live&&['live','summary'].includes(live.status)&&!watchingLive)return toast('Save your active game before editing another game');const source=viewedSummary;editingGameId=source.id;sharedLiveDocId=null;sharedLive=null;watchingLive=false;live={...source,events:Array.isArray(source.events)?source.events.map(e=>{const copy={...e};if(Array.isArray(e.goalTags))copy.goalTags=[...e.goalTags];else delete copy.goalTags;return copy}):[]};delete live.id;delete live.liveDocId;delete live.liveSession;delete live.status;delete live.scorerId;delete live.scorerName;delete live.updatedAtISO;period=live.period||'1';viewedSummary=null;
+$('#deleteEditingGame').onclick=async()=>{const id=editingGameId;if(!id||!teamId||!['owner','editor','statistician'].includes(memberRole))return;const g=games.find(x=>x.id===id)||live;if(g?.protectedGame){toast('This game is protected — unprotect it before deleting');return}const label=[g?.opponent||'Opponent',g?.gameDate||''].filter(Boolean).join(' • ');if(!confirm(`Delete this game${label?` (${label})`:''}?\n\nThis permanently removes it from season history and statistics. This cannot be undone.`))return;const btn=$('#deleteEditingGame');btn.disabled=true;btn.textContent='Deleting…';try{await deleteDoc(doc(db,'teams',teamId,'games',id));games=games.filter(x=>x.id!==id);saveDashboardCache();editingGameId=null;viewedSummary=null;live=null;sharedLive=null;sharedLiveDocId=null;watchingLive=false;render();screen('games');toast('Game deleted from season')}catch(e){console.error('Delete game failed',e);toast(`Could not delete game${e?.code?` • ${e.code}`:''}`)}finally{btn.disabled=false;btn.textContent='🗑 Delete This Game'}};$('#deleteGame').onclick=async()=>{const g=viewedSummary||(editingGameId?(games.find(x=>x.id===editingGameId)||{...live,id:editingGameId}):null);if(!g?.id||!teamId||!['owner','editor','statistician'].includes(memberRole))return;if(g.protectedGame){toast('This game is protected — unprotect it before deleting');return}const label=[g.opponent||'Opponent',g.gameDate||''].filter(Boolean).join(' • ');if(!confirm(`Delete this game${label?` (${label})`:''}?\n\nThis permanently removes it from season history and statistics. This cannot be undone.`))return;const btn=$('#deleteGame');btn.disabled=true;btn.textContent='Deleting…';try{await deleteDoc(doc(db,'teams',teamId,'games',g.id));games=games.filter(x=>x.id!==g.id);saveDashboardCache();viewedSummary=null;editingGameId=null;live=null;modal('finishModal',false);setSummaryMode(null);render();screen('games');toast('Game deleted from season')}catch(e){console.error('Delete game failed',e);toast(`Could not delete game${e?.code?` • ${e.code}`:''}`)}finally{btn.disabled=false;btn.textContent='🗑 Delete Game'}};$('#editGame').onclick=()=>{if(saveBusy||(!viewedSummary&&readBackup()?.finalSaveToken)){toast('Finish verifying the save first');return;}if(viewedSummary){if(live&&['live','summary'].includes(live.status)&&!watchingLive)return toast('Save your active game before editing another game');const source=viewedSummary;editingGameId=source.id;sharedLiveDocId=null;sharedLive=null;watchingLive=false;live={...source,events:Array.isArray(source.events)?source.events.map(e=>{const copy={...e};if(Array.isArray(e.goalTags))copy.goalTags=[...e.goalTags];else delete copy.goalTags;return copy}):[]};delete live.id;delete live.liveDocId;delete live.liveSession;delete live.status;delete live.scorerId;delete live.scorerName;delete live.updatedAtISO;period=live.period||'1';viewedSummary=null;
 const deleteBtn=$('#deleteGame');
 if(deleteBtn){
   deleteBtn.classList.toggle('hidden',!['owner','editor','statistician'].includes(memberRole));
   $('#summaryHero')?.prepend(deleteBtn);
 }
 $('#editGame').classList.add('hidden');$('#saveGame').classList.remove('hidden');$('#discardUnsavedGame')?.classList.add('hidden');$('#closeSummary').classList.remove('hidden');$('#saveGame').textContent='Save Changes';$('#result').disabled=false;$('#finalOurScore').disabled=false;$('#finalAgainstScore').disabled=true;$('#notes').disabled=false;renderGameSummary();setupSavedGameType(source);toast('Edit mode on — choose Game Type here, or edit other stats');return}if(editingGameId){renderSummaryShotAndGoalDetails(live);return}if(!canScoreLive())return;live.status='live';live.ourScore=Number($('#finalOurScore').value||0);live.notes=$('#notes').value;modal('finishModal',false);screen('live');updateLive();publishActiveLive()};$('#saveGame').onclick=async()=>{
-  if(!live||!teamId||(!editingGameId&&!canScoreLive()))return toast('Start a game first');
+  if(saveBusy)return;
+  if(!live||!teamId||(!editingGameId&&!canScoreLive())){saveError='No active game available to save. Recover the local copy first.';refreshSyncStatus();return;}
   const btn=$('#saveGame');
   const targetGameId=editingGameId;
   const wasEditing=!!targetGameId;
-  btn.disabled=true;
+  const saveScope=backupKey();let finalPending=null;
+  saveBusy=true;saveError='';btn.disabled=true;
   btn.textContent=wasEditing?'Saving Changes…':'Saving…';
+  for(const id of ['finalOurScore','result','notes','editGame','summaryTopResume','discardUnsavedGame'])if($('#'+id))$('#'+id).disabled=true;
+  refreshSyncStatus();
   try{
-    if(!wasEditing){await sessionWrites;await flushBackup();if(readBackup()||syncStorageError)throw Error('Pending game data — reconnect and retry');syncFinalizing=true;}
+    if(!wasEditing){
+      finalPending=readBackup()?.finalSaveToken?readBackup():null;
+      if(!finalPending){
+        await queueSessionWrite('summary',true);await sessionWrites;await flushBackup();
+        if(readBackup()||syncStorageError)throw Error(syncError||(!navigator.onLine?'Offline — reconnect and retry':'Pending game data — retry sync'));
+      }else{
+        live={...cloneLiveState(finalPending.payload),liveDocId:finalPending.id};period=live.period||'1';
+        $('#finalOurScore').value=live.ourScore;$('#result').value=live.result;$('#notes').value=live.notes||'';
+      }
+      if(backupKey()!==saveScope)throw Error('Team changed — original copy retained');
+      syncFinalizing=true;
+    }
     const pb=periodBreakdown();
     const appearances=goalieAppearances(live);
     const cleanEvents=(live.events||[]).map(e=>Object.fromEntries(Object.entries(e).filter(([,v])=>v!==undefined)));
@@ -6612,7 +6684,7 @@ $('#editGame').classList.add('hidden');$('#saveGame').classList.remove('hidden')
       savePercentage:pct(Number(live.saves||0),Number(live.saves||0)+personalGoalsAgainst(live)),
       shutout:personalGoalsAgainst(live)===0&&Number(live.saves||0)>0,
       periodStats:pb,
-      date:live.date||serverTimestamp(),
+      date:typeof live.date?.seconds==='number'?new Timestamp(live.date.seconds,live.date.nanoseconds||0):(live.date||serverTimestamp()),
       createdBy:live.createdBy||user.uid,
       updatedAt:serverTimestamp()
     };
@@ -6630,19 +6702,38 @@ $('#editGame').classList.add('hidden');$('#saveGame').classList.remove('hidden')
       if(idx>=0)games[idx]=savedGame;else games.unshift(savedGame);
       saveDashboardCache();
     }else{
-      // A live game already has its own Firestore document. Finalize that SAME
-      // document instead of creating a completed copy and then trying to delete
-      // the live one. This prevents a finished game from remaining resumable
-      // and prevents a second copy from being created if it is resumed.
-      const activeGameId=sharedLiveDocId||live?.liveDocId||sharedLive?.id||sharedLive?.liveDocId;
-      if(activeGameId){
-        const ref=doc(db,'teams',teamId,'games',activeGameId);await runTransaction(db,async tx=>{const snap=await tx.get(ref);if(!snap.exists()||!isLiveSessionData(snap.data())||snap.data().scorerId!==user.uid)throw Error('Game already closed or unavailable');tx.set(ref,gameData);});
-      }else{
-        await addDoc(collection(db,'teams',teamId,'games'),gameData);
+      // Finalization always uses the original document ID. Keep the local
+      // snapshot until a server read verifies the exact completion receipt.
+      const activeGameId=live.liveDocId;
+      if(!activeGameId)throw Error('Game ID unavailable — copy backup before leaving');
+      if(!finalPending){
+        const payload={...liveSummaryPayload(),liveSession:true,status:'summary',liveDocId:activeGameId};delete payload.updatedAt;delete payload.id;
+        const token=Date.now()+'-'+Math.random().toString(36).slice(2);
+        finalPending={key:saveScope,uid:user.uid,team:teamId,id:activeGameId,fresh:false,baseRevision:live.localRevision||null,baseStamp:live.updatedAtISO||null,revision:token,finalSaveToken:token,payload};
+        if(!writeBackup(finalPending))throw Error('Could not retain final game backup — keep game open');
       }
+      const receipt=finalPending.finalSaveToken,ref=doc(db,'teams',finalPending.team,'games',activeGameId);
+      await runTransaction(db,async tx=>{
+        const snap=await tx.get(ref);
+        if(!snap.exists())throw Error('Original game record is missing — local copy retained');
+        const old=snap.data();
+        if(!isLiveSessionData(old)){
+          if(old.completionReceipt===receipt&&old.createdBy===finalPending.uid)return;
+          throw Error('Game already closed — local copy retained; do not overwrite');
+        }
+        if(old.scorerId!==finalPending.uid)throw Error('Game belongs to another scorer');
+        if((old.localRevision||null)!==finalPending.baseRevision&&old.updatedAtISO!==finalPending.baseStamp)throw Error('Newer remote game — conflict');
+        tx.set(ref,{...gameData,completionReceipt:receipt});
+      });
+      const verified=await getDocFromServer(ref);
+      if(!verified.exists()||verified.metadata.hasPendingWrites||verified.data().completionReceipt!==receipt||verified.data().liveSession===true)throw Error('Final save could not be verified — retry Save Game');
+      if(backupKey()!==saveScope)throw Error('Team changed — original copy retained');
+      confirmedClosedIds.add(scopeGame(activeGameId));
+      const saved={...verified.data(),id:activeGameId};games=[saved,...games.filter(g=>g.id!==activeGameId)];
+      if(sharedLive?.id===activeGameId)sharedLive=null;
+      removeBackup(finalPending.revision);syncError='';saveDashboardCache();
     }
 
-    if(!wasEditing)removeBackup();
     const savedEditId=targetGameId;
     editingGameId=null;
     releaseCreaseWakeLock();
@@ -6656,27 +6747,33 @@ $('#editGame').classList.add('hidden');$('#saveGame').classList.remove('hidden')
     toast(wasEditing?'Changes saved':'Game saved');
   }catch(e){
     console.error('Game save failed',e);
-    toast(`Could not save ${wasEditing?'changes':'game'}${e?.code?` • ${e.code}`:' — check your connection'}`);
+    saveError='Could not save '+(wasEditing?'changes':'game')+' — '+syncFailureText(e);
+    toast('Game not saved — see details');
   }finally{
+    saveBusy=false;syncFinalizing=false;
     btn.disabled=false;
-    btn.textContent='Save Game';syncFinalizing=false;
+    const verifying=!!readBackup()?.finalSaveToken&&!wasEditing;
+    btn.textContent=wasEditing&&editingGameId?'Save Changes':verifying?'Retry Save':'Save Game';
+    for(const id of ['finalOurScore','result','notes','editGame','summaryTopResume','discardUnsavedGame'])if($('#'+id))$('#'+id).disabled=verifying;
+    refreshSyncStatus();
   }
 };$('#discardUnsavedGame').onclick=async()=>{
-  if(editingGameId||viewedSummary||!live||!teamId)return;
-  const activeGameId=sharedLiveDocId||live?.liveDocId||sharedLive?.id||sharedLive?.liveDocId;
+  if(saveBusy||editingGameId||viewedSummary||!live||!teamId)return;
+  if(readBackup()?.finalSaveToken){toast('Final save awaiting confirmation — retry Save Game');return;}
+  const activeGameId=live.liveDocId;
   if(!activeGameId)return toast('Could not identify the unfinished game');
   const label=[live.opponent||'Opponent',live.gameDate||''].filter(Boolean).join(' • ');
   if(!confirm(`Discard this unfinished game${label?` (${label})`:''}?\n\nThis permanently deletes ONLY this unfinished game and its events. This cannot be undone.`))return;
   const btn=$('#discardUnsavedGame');btn.disabled=true;btn.textContent='Discarding…';
   try{
-    syncFinalizing=true;await sessionWrites;await deleteDoc(doc(db,'teams',teamId,'games',activeGameId));removeBackup();
+    syncFinalizing=true;await sessionWrites;const ref=doc(db,'teams',teamId,'games',activeGameId);await runTransaction(db,async tx=>{const snap=await tx.get(ref);if(snap.exists()){if(!isLiveSessionData(snap.data())||snap.data().scorerId!==user.uid)throw Error('Cannot discard a completed game or another scorer’s game');tx.delete(ref);}});removeBackup();confirmedClosedIds.add(scopeGame(activeGameId));
     if(teamData?.activeLive?.gameId===activeGameId||teamData?.activeLive?.liveDocId===activeGameId){await updateDoc(doc(db,'teams',teamId),{activeLive:null})}
     sharedLiveDocId=null;sharedLive=null;live=null;watchingLive=false;
     modal('finishModal',false);render();screen('liveStart');toast('Unfinished game discarded');
   }catch(e){console.error('Discard unfinished game failed',e);toast(`Could not discard game${e?.code?` • ${e.code}`:''}`)}
   finally{syncFinalizing=false;btn.disabled=false;btn.textContent='Discard Unsaved Game'}
 };$('#confirmRenameSaved').onclick=renameSavedEverywhere;$('#cancelRenameSaved').onclick=()=>modal('renameSavedModal',false);$('#saveOpponentEmoji').onclick=saveOpponentEmojiChoice;$('#cancelOpponentEmoji').onclick=()=>modal('opponentEmojiModal',false);$('#leaveLive').onclick=async()=>{if(watchingLive){watchingLive=false;live=null;applyLiveMode();screen('liveStart');return}if(!live){screen('liveStart');return}releaseCreaseWakeLock();screen('liveStart')};
-$('#addGoalie').onclick=()=>{if(!teamId)return modal('setupModal');modal('goalieModal')};$('#openExistingPlayer').onclick=openExistingPlayerPicker;$('#saveGoalie').onclick=async()=>{const n=$('#gName').value.trim(),ln=$('#gLastName').value.trim();if(!n)return toast('Enter a player name');if(!teamId)return modal('setupModal');try{await addDoc(collection(db,'teams',teamId,'goalies'),{name:n,lastName:ln,displayName:[n,ln].filter(Boolean).join(' '),position:$('#gPosition').value,number:$('#gNumber').value.trim(),team:$('#gTeam').value.trim(),createdAt:serverTimestamp()});$('#gName').value='';$('#gLastName').value='';$('#gPosition').value='goalie';$('#gNumber').value='';$('#gTeam').value='';modal('goalieModal',false);toast('Player added')}catch(e){console.error(e);toast('Could not add player — check Firestore rules')}};$$('.close').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('open'));$$('.modal').forEach(m=>m.onclick=e=>{if(e.target===m&&m.id!=='setupModal'&&m.id!=='finishModal')m.classList.remove('open')});$('#statsPlayerPhotoInput').onchange=e=>saveSelectedPlayerPhoto(e.target.files?.[0]);$$('#nav [data-screen]').forEach(b=>b.onclick=()=>screen(b.dataset.screen));$('#navNewGame').onclick=()=>screen('liveStart');$('#watchLiveHome').onclick=openCurrentLiveGame;$('#startNewGameCard').onclick=openNewGame;$('#resumeGameCard').onclick=()=>{const remote=remoteActiveLive();if(remote?.status==='summary'&&remote?.scorerId===user?.uid){restoreOwnSummary(remote);return}if(!canScoreLive()&&remote?.status==='live'&&remote?.scorerId===user?.uid){live=cloneLiveState(remote);sharedLiveDocId=remote.id||remote.liveDocId||sharedLiveDocId;live.liveDocId=sharedLiveDocId;period=live.period||'1'}if(canScoreLive()&&live.status!=='summary'){watchingLive=false;fillLiveIdentity();screen('live');applyLiveMode();updateLive()}};$('#lastSummaryCard').onclick=()=>{const card=$('#lastSummaryCard'),id=card?.dataset.gameId;const game=id?games.find(g=>g.id===id):null;if(game)openSavedSummary(game);else toast('Could not find that saved game')};$('#liveHistoryCard').onclick=()=>screen('games');bindJumps();
+$('#addGoalie').onclick=()=>{if(!teamId)return modal('setupModal');modal('goalieModal')};$('#openExistingPlayer').onclick=openExistingPlayerPicker;$('#saveGoalie').onclick=async()=>{const n=$('#gName').value.trim(),ln=$('#gLastName').value.trim();if(!n)return toast('Enter a player name');if(!teamId)return modal('setupModal');try{await addDoc(collection(db,'teams',teamId,'goalies'),{name:n,lastName:ln,displayName:[n,ln].filter(Boolean).join(' '),position:$('#gPosition').value,number:$('#gNumber').value.trim(),team:$('#gTeam').value.trim(),createdAt:serverTimestamp()});$('#gName').value='';$('#gLastName').value='';$('#gPosition').value='goalie';$('#gNumber').value='';$('#gTeam').value='';modal('goalieModal',false);toast('Player added')}catch(e){console.error(e);toast('Could not add player — check Firestore rules')}};$$('.close').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('open'));$$('.modal').forEach(m=>m.onclick=e=>{if(e.target===m&&m.id!=='setupModal'&&m.id!=='finishModal')m.classList.remove('open')});$('#statsPlayerPhotoInput').onchange=e=>saveSelectedPlayerPhoto(e.target.files?.[0]);$$('#nav [data-screen]').forEach(b=>b.onclick=()=>screen(b.dataset.screen));$('#navNewGame').onclick=()=>screen('liveStart');$('#watchLiveHome').onclick=openCurrentLiveGame;$('#startNewGameCard').onclick=openNewGame;$('#resumeGameCard').onclick=()=>{const remote=remoteActiveLive();if(remote?.status==='summary'&&remote?.scorerId===user?.uid){restoreOwnSummary(remote);return}if(!canScoreLive()&&remote?.status==='live'&&remote?.scorerId===user?.uid){live=cloneLiveState(remote);sharedLiveDocId=remote.id||remote.liveDocId||sharedLiveDocId;live.liveDocId=sharedLiveDocId;liveTeamId=teamId;period=live.period||'1'}if(canScoreLive()&&live.status!=='summary'){watchingLive=false;fillLiveIdentity();screen('live');applyLiveMode();updateLive()}};$('#lastSummaryCard').onclick=()=>{const card=$('#lastSummaryCard'),id=card?.dataset.gameId;const game=id?games.find(g=>g.id===id):null;if(game)openSavedSummary(game);else toast('Could not find that saved game')};$('#liveHistoryCard').onclick=()=>screen('games');bindJumps();
 $('#togglePasswordVisibility').onclick=()=>{
   const field=$('#password'),button=$('#togglePasswordVisibility');
   const showing=field.type==='password';
@@ -6765,7 +6862,7 @@ onAuthStateChanged(auth,async u=>{
 if('caches'in window){caches.keys().then(keys=>Promise.all(keys.filter(k=>!k.includes('crease-v832')).map(k=>caches.delete(k))))}if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js?v=8.6.152').then(r=>r.update());
 
 
-// v8.6.200 navigation controls. Navigation never calls discard or finish.
+// v8.6.201 navigation controls. Navigation never calls discard or finish.
 function safeScreenBack(){
  if(document.querySelector('.screen.active')?.id==='live'){
   if(watchingLive){watchingLive=false;live=null;applyLiveMode();}
