@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#071727">
+<title>The Crease — Recover &amp; Save</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px 16px 48px;background:#071727;color:#eaf4ff;font:16px/1.5 system-ui,-apple-system,sans-serif}main{max-width:580px;margin:auto}h1{font-size:1.85rem;line-height:1.2;margin:8px 0 12px}h2{font-size:1.22rem;margin:0 0 6px}p{margin:8px 0 14px}.muted{color:#b0c4d3}.notice,.panel{padding:16px;border:1px solid #355a76;border-radius:16px;background:#102b40;margin:16px 0}.notice{background:#2a271d;border-color:#d9ba72}.notice b{color:#ffda8a}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.metric{background:#081d2e;padding:12px;border-radius:11px}.metric b{font-size:1.55rem;display:block}.metric span{font-size:.8rem;color:#b6ccdb}button{display:block;width:100%;min-height:52px;font:inherit;font-weight:750;color:#fff;padding:12px;border:1px solid #4294cd;border-radius:12px;background:#126db0;margin:10px 0;cursor:pointer}button:disabled{opacity:.5;cursor:default}button.secondary{background:#17374d}#status{white-space:pre-line;overflow-wrap:anywhere}.good{color:#a1edbd}.error{color:#ffb8b5}.hidden{display:none!important}footer{font-size:.82rem;color:#bad0df;margin-top:24px}
+</style>
+</head>
+<body><main>
+<h1>The Crease — Recover &amp; Save</h1>
+<p class="muted">Save a completed game that was blocked by an older game using the same ID.</p>
+<div class="notice"><b>Keep the original game tab open for now.</b><br>This tool will never overwrite or delete an older Firebase game. It uses your existing signed-in account.</div>
+<p id="status" role="status" aria-live="polite">Checking your sign-in and game backup…</p>
+<div id="games"></div>
+<button id="rescan" class="secondary" type="button" disabled>Check again</button>
+<footer>Recovery saves a distinct game only after validating the original backup. The original backup is retained separately on this device. No access to another user's game is granted.</footer>
+</main>
+<script type="module">
+'use strict';
+// Begin recovery core. The UI and Firebase adapter are separate from the validation.
+const PREFIX='crease-live-v199:', ARCHIVE='crease-recovered-v201:';
+const periods=['1','2','3','OT'];
+const requireThat=(ok,msg)=>{if(!ok)throw new Error(msg)};
+const norm=s=>String(s||'').trim().toLowerCase();
+const int=v=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=0;
+const idOK=s=>typeof s==='string'&&s.length>=1&&s.length<=200&&!s.includes('/')&&s!=='.'&&s!=='..';
+const isoDay=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T12:00:00Z'));
+const sum=(events,k)=>events.reduce((n,e)=>n+Number(e[k]||0),0);
+function canonical(x){
+ if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';
+ if(x&&typeof x==='object')return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';
+ return JSON.stringify(x);
+}
+async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
+function validate(raw,uid){
+ let b;try{b=JSON.parse(raw)}catch{throw Error('This is not a complete game backup. Keep your original game open.')}
+ requireThat(b&&idOK(b.id)&&idOK(b.uid)&&idOK(b.team)&&b.uid===uid&&b.key===PREFIX+uid+':'+b.team,'Backup does not belong to the signed-in account.');
+ requireThat(b.fresh===false&&b.baseRevision===null&&b.baseStamp===null,'This backup is not the older-ID conflict this recovery tool is designed to fix. No changes made.');
+ const p=b.payload;
+ requireThat(p&&p.status==='summary'&&p.liveSession===true&&p.sessionVersion===2&&p.scorerId===uid&&p.createdBy===uid&&p.liveDocId===b.id,'Backup is not a finished, owned game with a valid original ID.');
+ requireThat(p.playerPosition==='goalie'&&p.goalieRotation===false&&p.moneyMode!==true&&Array.isArray(p.goalieRoster)&&p.goalieRoster.length===1&&p.goalieRoster[0].id===p.goalieId&&idOK(p.goalieId),'This tool only recovers non-rotating, non-money-mode goalie games.');
+ requireThat(typeof p.opponent==='string'&&p.opponent.trim()&&typeof p.goalieName==='string'&&p.goalieName.trim()&&isoDay(p.gameDate),'Game information is incomplete.');
+ requireThat(Array.isArray(p.events)&&p.events.length>0&&p.events.length<=5000,'Event list is missing or too large.');
+ for(const ev of p.events){
+  requireThat(ev&&typeof ev==='object'&&typeof ev.label==='string'&&periods.includes(String(ev.period))&&typeof ev.time==='string'&&Number.isFinite(Date.parse(ev.time)),'Backup contains an incomplete event.');
+  requireThat(!ev.goalieId||ev.goalieId===p.goalieId,'Backup contains another goalie’s events.');
+  for(const k of ['ourScore','ourShots','saves','goals','breakaways','breakawaySaves','breakawayNoShots','highDangerSaves'])requireThat(ev[k]===undefined||int(ev[k]),'Backup contains an invalid event count.');
+ }
+ for(const k of ['saves','goals','ourShots','ourScore','breakaways','breakawaySaves','breakawayNoShots'])requireThat(int(p[k])&&sum(p.events,k)===p[k],'Event totals do not match '+k+'. No changes made.');
+ requireThat(p.ourScore<=p.ourShots,'Team score exceeds shots.');
+ requireThat(p.result===(p.ourScore>p.goals?'Win':p.ourScore<p.goals?'Loss':'Tie'),'The final score and result do not agree.');
+ return b;
+}
+function validateOld(old,b){
+ const p=b.payload;
+ requireThat(old&&old.liveSession===true&&old.sessionVersion===2&&old.scorerId===b.uid&&old.createdBy===b.uid,'Original record is missing, completed, or not owned by this account. No changes made.');
+ requireThat(isoDay(old.gameDate)&&old.gameDate!==p.gameDate&&norm(old.opponent)!==norm(p.opponent)&&old.goalieId===p.goalieId,'The original record is not clearly a separate game. No changes made.');
+ requireThat(Array.isArray(old.events)&&old.events.length>0,'The older game could not be verified. No changes made.');
+ const timestamps=new Set(old.events.map(e=>e.time));
+ requireThat(!p.events.some(e=>timestamps.has(e.time)),'Some events overlap with the older game. No changes made.');
+ return true;
+}
+function duplicateCandidate(other,b,identity){
+ const p=b.payload,o=other.data;
+ if(other.id===b.id)return false;
+ if(other.id===identity.id)return o.recoveryReceipt!==identity.receipt||canonical(o.events)!==canonical(p.events);
+ if(o.goalieId!==p.goalieId||norm(o.opponent)!==norm(p.opponent))return false;
+ if(o.gameDate===p.gameDate)return true;
+ // Also catch the local/UTC one-day date discrepancy when the events match.
+ const t=new Set(p.events.map(e=>e.time));
+ return Array.isArray(o.events)&&o.events.some(e=>t.has(e.time));
+}
+function buildFinal(b,identity,makeTimestamp,updatedAt){
+ const p=b.payload;
+ const emptyNet=p.events.reduce((n,e)=>n+(Array.isArray(e.goalTags)&&e.goalTags.includes('Empty Net Goal')?Number(e.goals||0):0),0),against=p.goals-emptyNet,shots=p.saves+against;
+ const pct=(s,total)=>total?(s/total).toFixed(3).replace(/^0/,''):'—';
+ const byPeriod=periods.map(period=>{const events=p.events.filter(e=>String(e.period)===period);return{period,saves:sum(events,'saves'),goals:sum(events,'goals'),ourShots:sum(events,'ourShots')}});
+ const personalPeriods=periods.map(period=>{const events=p.events.filter(e=>String(e.period)===period&&e.goalieId===p.goalieId),saves=sum(events,'saves'),goals=sum(events,'goals');return{period,saves,goals,shots:saves+goals}});
+ const tagged=p.events.filter(e=>e.goals>0&&e.goalTags?.includes('Breakaway Goal')&&!e.breakaways).reduce((n,e)=>n+e.goals,0);
+ const firstEvent=new Date(Math.min(...p.events.map(e=>Date.parse(e.time))));
+ const data={...p,events:p.events,goalieAppearances:[{id:p.goalieId,name:p.goalieName,order:1,saves:p.saves,goals:against,shots,breakaways:p.breakaways+tagged,breakawaySaves:p.breakawaySaves,moneyEarned:Number(p.moneyEarned||0),savePercentage:pct(p.saves,shots),periodStats:personalPeriods,switchesIn:0}],goalieIds:[p.goalieId],ourScore:p.ourScore,result:p.result,notes:typeof p.notes==='string'?p.notes:'',opponentScore:p.goals,goalieGoalsAgainst:against,emptyNetGoals:emptyNet,shotsAgainst:shots,savePercentage:pct(p.saves,shots),shutout:against===0&&shots>0,periodStats:byPeriod,date:makeTimestamp(firstEvent),createdBy:b.uid,updatedAt,recoveryReceipt:identity.receipt,recoverySourceId:b.id,recoveryBackupRevision:b.revision};
+ for(const k of ['id','liveDocId','liveSession','status','scorerId','scorerName','updatedAtISO','sessionVersion','startedAtISO','localRevision','completionReceipt'])delete data[k];
+ return data;
+}
+async function getIdentity(b){
+ const p=b.payload;
+ const receipt=await hash(canonical({uid:b.uid,team:b.team,goalie:p.goalieId,opponent:norm(p.opponent),gameDate:p.gameDate,events:p.events}));
+ return{id:'recovered-'+receipt.slice(0,40),receipt};
+}
+function verifyCompleted(other,b,identity){
+ const p=b.payload;
+ return !!(other&&other.recoveryReceipt===identity.receipt&&other.recoverySourceId===b.id&&other.createdBy===b.uid&&other.liveSession!==true&&other.goalieId===p.goalieId&&other.gameDate===p.gameDate&&norm(other.opponent)===norm(p.opponent)&&other.saves===p.saves&&other.goals===p.goals&&other.ourScore===p.ourScore&&other.ourShots===p.ourShots&&canonical(other.events)===canonical(p.events));
+}
+async function recoverDistinctGame(raw,uid,io,storage){
+ const b=validate(raw,uid),identity=await getIdentity(b);
+ const archiveKey=ARCHIVE+uid+':'+b.team+':'+identity.id;
+ requireThat(storage.getItem(b.key)===raw,'The game backup changed. Check again before saving.');
+ // Preserve exact original bytes on the device before any database write.
+ const archived=storage.getItem(archiveKey);
+ requireThat(!archived||archived===raw,'A different archived recovery already exists. No changes made.');
+ storage.setItem(archiveKey,raw);
+ requireThat(storage.getItem(archiveKey)===raw,'Could not retain the original backup. No changes made.');
+ await io.checkAccess(b);
+ const old=await io.getOriginal(b);validateOld(old,b);
+ const all=await io.listGames(b);
+ requireThat(!all.some(o=>duplicateCandidate(o,b,identity)),'A similar game is already recorded. Stop and ask the app owner to check for duplicates.');
+ const data=buildFinal(b,identity,io.timestamp,io.serverTimestamp());
+ requireThat(storage.getItem(b.key)===raw,'The game backup changed during checking. Check again before saving.');
+ // A transaction rechecks the exact old record; a stable ID permits safe retry.
+ await io.createOrVerify(b,identity,data,old);
+ const verified=await io.readNew(b,identity);
+ requireThat(verifyCompleted(verified,b,identity),'Could not verify the saved game. Original backup retained. Retry from this page.');
+ // Remove only the identical pending backup, after server verification AND
+ // archive verification. Never remove another team's backup or a newer edit.
+ let cleared=false;
+ if(storage.getItem(b.key)===raw&&storage.getItem(archiveKey)===raw){
+   try{storage.removeItem(b.key);cleared=storage.getItem(b.key)===null}catch{}
+ }
+ return{identity,b,cleared};
+}
+// End recovery core.
+const $=id=>document.getElementById(id),status=$('status'),container=$('games');
+let currentUser=null,adapter=null,busy=false;
+function announce(t,type=''){status.textContent=t;status.className=type}
+function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n}
+function metric(k,v){const n=node('div',undefined,'metric');n.append(node('b',v),node('span',k));return n}
+function listEntries(prefix){const items=[];for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key?.startsWith(prefix))items.push({key,raw:localStorage.getItem(key)});}return items}
+function download(raw,id){const url=URL.createObjectURL(new Blob([raw],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='crease-backup-'+id.replace(/[^a-z0-9_-]/gi,'_')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+async function scan(){
+ if(busy)return;container.replaceChildren();
+ if(!currentUser){announce('No signed-in account found. Open this page in the same browser as The Crease. Keep the original game open.','error');return}
+ let entries;try{entries=listEntries(PREFIX+currentUser.uid+':')}catch(e){announce('Cannot read this browser’s local backup. Keep the original game open.','error');return}
+ if(!entries.length){
+   try{const archives=listEntries(ARCHIVE+currentUser.uid+':');if(archives.length){for(const a of archives){try{const b=validate(a.raw,currentUser.uid),identity=await getIdentity(b),saved=await adapter.readNew(b,identity);if(verifyCompleted(saved,b,identity)){announce('Recovery confirmed: '+b.payload.goalieName+' vs '+b.payload.opponent+' is saved in Firebase. The original backup is also archived on this device.','good');return}}catch{}}}}catch{}
+   announce('No pending game backup found in this browser. Keep the original game open and check with the app owner.','error');return
+ }
+ announce('Choose the finished game you want to recover.');
+ for(const entry of entries){
+  const card=node('section',undefined,'panel');container.append(card);
+  try{
+   const b=validate(entry.raw,currentUser.uid),p=b.payload;
+   requireThat(entry.key===b.key,'Backup key does not match the game.');
+   card.append(node('h2',p.goalieName+' vs '+p.opponent),node('p',p.gameDate+' · '+p.gameType+' · '+p.arena,'muted'));
+   const metrics=node('div',undefined,'metrics');metrics.append(metric('Score',p.ourScore+' – '+p.goals),metric('Saves',p.saves),metric('Shots against',p.saves+p.goals),metric('Recorded events',p.events.length));card.append(metrics);
+   card.append(node('p','The recovered game keeps its recorded date, every event, and its original team. The older game will remain unchanged.'));
+   const save=node('button','Recover & Save Game');save.type='button';
+   const backup=node('button','Download backup (optional)','secondary');backup.type='button';backup.onclick=()=>download(entry.raw,b.id);
+   save.onclick=async()=>{
+     if(busy)return;
+     busy=true;for(const btn of document.querySelectorAll('button'))btn.disabled=true;save.textContent='Recovering…';
+     announce('Checking the older record and preserving your backup…');
+     try{
+       const outcome=await recoverDistinctGame(entry.raw,currentUser.uid,adapter,localStorage);
+       save.textContent='Game saved and verified';
+       announce('Success! '+p.goalieName+' vs '+p.opponent+' is saved in Firebase as its own game. All '+p.events.length+' events were preserved.'+(outcome.cleared?' The pending backup was archived.':' The pending backup is still retained; ask the app owner before refreshing.')+'\nSend the app owner a screenshot of this message. Do not press Save Game in the old game tab.','good');
+       save.disabled=true;backup.disabled=false;$('rescan').disabled=false;
+     }catch(e){announce((e?.code?e.code+': ':'')+(e?.message||'Recovery could not finish')+'\nKeep the original game open. Your backup has not been removed.','error');save.textContent='Retry Recover & Save';for(const btn of document.querySelectorAll('button'))btn.disabled=false;}
+     finally{busy=false}
+   };
+   card.append(save,backup);
+  }catch(e){card.append(node('p',e.message,'error'));}
+ }
+}
+$('rescan').onclick=scan;
+async function boot(){
+ try{
+ const [{initializeApp},{getAuth,onAuthStateChanged},f,{firebaseConfig}]=await Promise.all([
+  import('https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js'),
+  import('https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js'),
+  import('https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js'),
+  import('./firebase-config.js')
+ ]);
+ const app=initializeApp(firebaseConfig),auth=getAuth(app),db=f.getFirestore(app);
+ const ref=(b,id)=>f.doc(db,'teams',b.team,'games',id);
+ const read=async r=>{const s=await f.getDocFromServer(r);requireThat(!s.metadata.fromCache&&!s.metadata.hasPendingWrites,'Could not obtain a confirmed server record.');return s.exists()?s.data():null};
+ adapter={
+  timestamp:d=>f.Timestamp.fromDate(d),serverTimestamp:()=>f.serverTimestamp(),
+  checkAccess:async b=>{requireThat(auth.currentUser?.uid===b.uid,'Signed-in account changed.');const m=await read(f.doc(db,'teams',b.team,'members',b.uid));requireThat(['owner','editor','statistician'].includes(m?.role),'Your account does not have permission to save games for this team.');},
+  getOriginal:b=>read(ref(b,b.id)),
+  listGames:async b=>{const s=await f.getDocsFromServer(f.collection(db,'teams',b.team,'games'));requireThat(!s.metadata.fromCache&&!s.metadata.hasPendingWrites,'Game list could not be verified from Firebase.');return s.docs.map(d=>({id:d.id,data:d.data()}));},
+  readNew:(b,identity)=>read(ref(b,identity.id)),
+  createOrVerify:async (b,identity,data,old)=>f.runTransaction(db,async tx=>{
+    requireThat(auth.currentUser?.uid===b.uid,'Signed-in account changed.');
+    const original=await tx.get(ref(b,b.id)),dest=await tx.get(ref(b,identity.id));
+    requireThat(original.exists(),'Original game no longer exists. No changes made.');
+    const actual=original.data();validateOld(actual,b);
+    requireThat(actual.localRevision===old.localRevision&&actual.updatedAtISO===old.updatedAtISO&&canonical(actual.events)===canonical(old.events),'The older game changed during recovery. No changes made.');
+    if(dest.exists()){requireThat(verifyCompleted(dest.data(),b,identity),'A game already exists at the recovery ID. No changes made.');return}
+    tx.set(ref(b,identity.id),data);
+  })
+ };
+ onAuthStateChanged(auth,u=>{currentUser=u;$('rescan').disabled=false;scan();});
+ }catch(e){announce('Recovery could not connect to The Crease: '+(e?.message||'Connection error')+'. Keep the original game open.','error');}
+}
+boot();
+</script>
+</body>
+</html>
